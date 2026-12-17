@@ -1,0 +1,127 @@
+
+export const skillConfig = {
+    endpoint: "/skills",
+    title: "Manage Skills",
+    singular: "Skill",
+    columns: [
+        { key: "name", label: "Name" },
+        { key: "category", label: "Category" },
+        { key: "isPublished", label: "Published" }
+    ],
+    fields: [
+        { name: "name", label: "Skill Name", required: true, maxLength: 100 },
+        { name: "category", label: "Category", required: true, maxLength: 50 },
+        { name: "iconUrl", label: "Icon URL", type: "url" },
+        { name: "displayOrder", label: "Display Order", type: "number" },
+        { name: "isPublished", label: "Published", type: "checkbox" }
+    ]
+};
+
+export const educationConfig = {
+    endpoint: "/educations",
+    title: "Manage Education",
+    singular: "Education",
+    columns: [
+        { key: "institution", label: "Institution" },
+        { key: "qualification", label: "Qualification" },
+        { key: "fieldOfStudy", label: "Field of Study" }
+    ],
+    fields: [
+        { name: "institution", label: "Institution", required: true },
+        { name: "qualification", label: "Qualification", required: true },
+        { name: "fieldOfStudy", label: "Field of Study", required: true },
+        { name: "startDate", label: "Start Date", type: "date", required: true },
+        { name: "endDate", label: "End Date", type: "date" },
+        { name: "description", label: "Description", type: "textarea" },
+        { name: "displayOrder", label: "Display Order", type: "number" },
+        { name: "isPublished", label: "Published", type: "checkbox" }
+    ]
+};
+
+export const experienceConfig = {
+    endpoint: "/experiences",
+    title: "Manage Experience",
+    singular: "Experience",
+    columns: [
+        { key: "company", label: "Company" },
+        { key: "position", label: "Position" },
+        { key: "employmentType", label: "Employment Type" }
+    ],
+    fields: [
+        { name: "company", label: "Company", required: true },
+        { name: "position", label: "Position", required: true },
+        { name: "employmentType", label: "Employment Type", required: true },
+        { name: "location", label: "Location" },
+        { name: "startDate", label: "Start Date", type: "date", required: true },
+        { name: "endDate", label: "End Date", type: "date" },
+        { name: "description", label: "Description", type: "textarea" },
+        { name: "displayOrder", label: "Display Order", type: "number" },
+        { name: "isPublished", label: "Published", type: "checkbox" }
+    ]
+};
+
+export const projectConfig = {
+    endpoint: "/projects",
+    title: "Manage Projects",
+    singular: "Project",
+    columns: [
+        { key: "title", label: "Title" },
+        { key: "category", label: "Category" },
+        { key: "isFeatured", label: "Featured" },
+        { key: "isPublished", label: "Published" }
+    ],
+    fields: [
+        { name: "title", label: "Project Title", required: true },
+        { name: "slug", label: "Slug", required: true, pattern: "[a-z0-9]+(-[a-z0-9]+)*" },
+        { name: "category", label: "Category", required: true },
+        { name: "role", label: "My Role" },
+        { name: "shortDescription", label: "Short Description", type: "textarea", required: true, maxLength: 300 },
+        { name: "description", label: "Description", type: "textarea" },
+        { name: "thumbnailUrl", label: "Thumbnail URL", type: "url" },
+        { name: "githubUrl", label: "GitHub URL", type: "url" },
+        { name: "demoUrl", label: "Live Demo URL", type: "url" },
+        { name: "videoUrl", label: "Video URL", type: "url" },
+        { name: "startDate", label: "Start Date", type: "date" },
+        { name: "endDate", label: "End Date", type: "date" },
+        { name: "displayOrder", label: "Display Order", type: "number" },
+        { name: "isFeatured", label: "Featured Project", type: "checkbox" },
+        { name: "isPublished", label: "Published", type: "checkbox" }
+    ]
+};
+
+export const profileConfig = {
+    endpoint: "/profile",
+    title: "Manage Profile",
+    singular: "Profile",
+    single: true,
+    columns: [
+        { key: "fullName", label: "Full Name" },
+        { key: "headline", label: "Headline" }
+    ],
+    fields: [
+        { name: "fullName", label: "Full Name", required: true },
+        { name: "headline", label: "Headline", required: true },
+        { name: "shortBio", label: "Short Bio", type: "textarea" },
+        { name: "aboutMe", label: "About Me", type: "textarea" },
+        { name: "email", label: "Email", type: "email", required: true },
+        { name: "location", label: "Location" },
+        { name: "profileImageUrl", label: "Profile Image URL", type: "url" },
+        { name: "githubUrl", label: "GitHub URL", type: "url" },
+        { name: "linkedinUrl", label: "LinkedIn URL", type: "url" }
+    ]
+};
+
+export const resumeConfig = {
+    endpoint: "/resumes",
+    title: "Manage Resume",
+    singular: "Resume",
+    columns: [
+        { key: "fileName", label: "File Name" },
+        { key: "isActive", label: "Active" }
+    ],
+    fields: [
+        { name: "fileName", label: "File Name", required: true },
+        { name: "fileUrl", label: "PDF URL or Path", required: true },
+        { name: "isActive", label: "Active Resume", type: "checkbox" }
+    ]
+};

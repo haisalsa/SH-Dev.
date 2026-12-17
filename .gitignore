@@ -1,0 +1,56 @@
+
+# ASP.NET Core build files
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# React dependencies
+node_modules/
+
+# Frontend build
+dist/
+dist-ssr/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local configuration
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# Database backups
+*.sql
+*.dump
+*.backup
+
+# Logs
+*.log
+logs/
+
+# Test results
+TestResults/
+coverage/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Certificates
+*.pfx
+*.pem
+*.key
+
+# Personal resume
+**/public/documents/resume.pdf
