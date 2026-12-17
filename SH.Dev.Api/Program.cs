@@ -123,13 +123,15 @@ var app = builder.Build();
 
 Console.WriteLine($"Environment: {app.Environment.EnvironmentName}");
 
-if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment() ||
+    app.Configuration.GetValue<bool>("AdminAccount:EnableSeeding"))
 {
     using var scope = app.Services.CreateScope();
 
     await AdminSeeder.SeedAsync(
         scope.ServiceProvider,
-        app.Configuration);
+        app.Configuration
+    );
 }
 
 if (app.Environment.IsDevelopment())
@@ -137,30 +139,34 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
+}
+
 app.UseHttpsRedirection();
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 app.UseRouting();
 
 app.UseRateLimiter();
 
-app.UseCors("ReactClient");
-
-// Request logging
-app.Use(async (context, next) =>
+if (app.Environment.IsDevelopment())
 {
-    Console.WriteLine(
-        $"Request: {context.Request.Method} {context.Request.Path}");
+    app.UseCors("ReactClient");
+}
 
-    await next();
-
-    Console.WriteLine(
-        $"Response: {context.Response.StatusCode}");
-});
-
-// Authentication and authorization
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Unknown API routes should return 404.
+app.Map("/api/{**path}", () => Results.NotFound());
+
+// Allow React Router to handle frontend routes.
+app.MapFallbackToFile("index.html");
 
 app.Run();

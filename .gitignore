@@ -54,3 +54,6 @@ Thumbs.db
 
 # Personal resume
 **/public/documents/resume.pdf
+
+# Generated React production files
+/SH.Dev.Api/wwwroot/
