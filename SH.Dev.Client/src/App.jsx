@@ -49,39 +49,25 @@ function App() {
             {/* Admin Login */}
             <Route path="/admin/login" element={<Login />} />
 
-<Route element={<ProtectedRoute />}>
+            {/* Protected Admin Routes */}
+            <Route element={<ProtectedRoute />}>
+                <Route path="/admin" element={<AdminLayout />}>
 
-    <Route path="/admin" element={<AdminLayout />}>
+                    <Route
+                        index
+                        element={<Navigate to="dashboard" replace />}
+                    />
 
-        <Route
-            index
-            element={<Navigate to="dashboard" replace />}
-        />
+                    <Route path="dashboard" element={<Dashboard />} />
+                    <Route path="profile" element={<ManageProfile />} />
+                    <Route path="education" element={<ManageEducation />} />
+                    <Route path="experience" element={<ManageExperience />} />
+                    <Route path="skills" element={<ManageSkills />} />
+                    <Route path="projects" element={<ManageProjects />} />
+                    <Route path="resume" element={<ManageResume />} />
+                    <Route path="messages" element={<ManageMessages />} />
 
-        <Route path="dashboard" element={<Dashboard />} />
-        <Route path="profile" element={<ManageProfile />} />
-        <Route path="education" element={<ManageEducation />} />
-        <Route path="experience" element={<ManageExperience />} />
-        <Route path="skills" element={<ManageSkills />} />
-        <Route path="projects" element={<ManageProjects />} />
-        <Route path="resume" element={<ManageResume />} />
-        <Route path="messages" element={<ManageMessages />} />
-
-    </Route>
-
-</Route>
-
-            {/* Admin Management Routes */}
-            <Route path="/admin" element={<AdminLayout />}>
-                <Route index element={<Navigate to="dashboard" replace />} />
-                <Route path="dashboard" element={<Dashboard />} />
-                <Route path="profile" element={<ManageProfile />} />
-                <Route path="education" element={<ManageEducation />} />
-                <Route path="experience" element={<ManageExperience />} />
-                <Route path="skills" element={<ManageSkills />} />
-                <Route path="projects" element={<ManageProjects />} />
-                <Route path="resume" element={<ManageResume />} />
-                <Route path="messages" element={<ManageMessages />} />
+                </Route>
             </Route>
 
         </Routes>

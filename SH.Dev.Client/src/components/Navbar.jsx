@@ -1,7 +1,7 @@
-
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -20,24 +20,31 @@ function Navbar() {
     return (
         <nav className="navbar navbar-expand-lg portfolio-navbar sticky-top">
             <div className="container">
+
                 <Link
                     to="/"
                     className="navbar-brand fw-bold"
                     onClick={() => setIsOpen(false)}
                 >
-                    SH<span>.Dev</span>
+                    SH <span>✧</span>
                 </Link>
 
-                <button
-                    type="button"
-                    className="navbar-toggler text-light"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label="Toggle navigation"
-                    aria-expanded={isOpen}
-                    aria-controls="portfolioNavigation"
-                >
-                    {isOpen ? <X size={24} /> : <Menu size={24} />}
-                </button>
+                <div className="d-flex align-items-center gap-2 order-lg-last ms-auto ms-lg-3">
+
+                    <ThemeToggle />
+
+                    <button
+                        type="button"
+                        className="navbar-toggler"
+                        onClick={() => setIsOpen(!isOpen)}
+                        aria-label="Toggle navigation"
+                        aria-expanded={isOpen}
+                        aria-controls="portfolioNavigation"
+                    >
+                        {isOpen ? <X size={24} /> : <Menu size={24} />}
+                    </button>
+
+                </div>
 
                 <div
                     id="portfolioNavigation"
@@ -58,6 +65,7 @@ function Navbar() {
                         ))}
                     </ul>
                 </div>
+
             </div>
         </nav>
     );

@@ -1,9 +1,9 @@
-
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import { Menu, User } from "lucide-react";
 
 import AdminSidebar from "../components/admin/AdminSidebar";
+import ThemeToggle from "../components/ThemeToggle";
 
 function AdminLayout() {
     const [isOpen, setIsOpen] = useState(false);
@@ -26,7 +26,8 @@ function AdminLayout() {
                 <header className="admin-header">
                     <div className="d-flex align-items-center gap-3">
                         <button
-                            className="btn text-light d-lg-none"
+                            type="button"
+                            className="btn admin-menu-toggle d-lg-none"
                             onClick={() => setIsOpen(true)}
                             aria-label="Open sidebar"
                         >
@@ -36,9 +37,13 @@ function AdminLayout() {
                         <span>Portfolio Management</span>
                     </div>
 
-                    <div className="d-flex align-items-center gap-2">
-                        <User size={20} />
-                        <span>Admin</span>
+                    <div className="d-flex align-items-center gap-3">
+                        <ThemeToggle />
+
+                        <div className="d-flex align-items-center gap-2">
+                            <User size={20} />
+                            <span>Admin</span>
+                        </div>
                     </div>
                 </header>
 

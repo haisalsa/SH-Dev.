@@ -34,7 +34,7 @@ const error =
     projectsRequest.error;
 
 if (loading) {
-    return <LoadingSpinner message="Loading portfolio..." />;
+    return <LoadingSpinner message="Loading a little magic..." />;
 }
 
 if (error) {
