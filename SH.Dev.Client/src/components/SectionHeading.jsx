@@ -1,26 +1,48 @@
-
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
-function SectionHeading({ title, subtitle, link, linkText }) {
+function SectionHeading({
+    title,
+    subtitle,
+    link,
+    linkText
+}) {
     return (
-        <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div className="section-heading-new">
+
             <div>
-                <h2 className="fw-bold mb-2">{title}</h2>
+
+                <h2 className="section-heading-title">
+
+                    <span
+                        className="section-heading-sparkle"
+                        aria-hidden="true"
+                    >
+                        ✧
+                    </span>
+
+                    {title}
+
+                </h2>
 
                 {subtitle && (
-                    <p className="text-muted-custom mb-0">
+                    <p className="section-heading-subtitle">
                         {subtitle}
                     </p>
                 )}
+
             </div>
 
             {link && (
-                <Link to={link} className="section-link">
+                <Link
+                    to={link}
+                    className="section-heading-link"
+                >
                     {linkText || "View All"}
-                    <ArrowRight size={18} className="ms-2" />
+                    <ArrowRight size={18} />
                 </Link>
             )}
+
         </div>
     );
 }

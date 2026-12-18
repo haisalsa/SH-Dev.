@@ -1,8 +1,7 @@
-
-import { CalendarDays, MapPin } from "lucide-react";
+import { CalendarDays, MapPin, Star } from "lucide-react";
 
 function TimelineCard({
-    icon: Icon,
+    icon: Icon = Star,
     title,
     subtitle,
     detail,
@@ -11,44 +10,74 @@ function TimelineCard({
     description
 }) {
     return (
-        <div className="timeline-item">
-            <div className="timeline-icon">
-                <Icon size={22} />
+        <div className="timeline-item-new">
+
+            {/* Timeline Icon */}
+
+            <div
+                className="timeline-icon-new"
+                aria-hidden="true"
+            >
+                <Icon size={24} />
             </div>
 
-            <article className="custom-card timeline-card">
-                <h4 className="fw-bold">{title}</h4>
+            {/* Timeline Card */}
 
-                <h5 className="timeline-subtitle">
-                    {subtitle}
-                </h5>
+            <article className="timeline-card-new">
+
+                <span
+                    className="timeline-sparkle"
+                    aria-hidden="true"
+                >
+                    ✧
+                </span>
+
+                {/* Year */}
+
+                {period && (
+                    <div className="timeline-period-new">
+                        <CalendarDays size={15} />
+                        {period}
+                    </div>
+                )}
+
+                {/* Main Information */}
+
+                <h3 className="timeline-title-new">
+                    {title}
+                </h3>
+
+                {subtitle && (
+                    <h4 className="timeline-subtitle-new">
+                        {subtitle}
+                    </h4>
+                )}
 
                 {detail && (
-                    <p className="text-muted-custom">
+                    <p className="timeline-detail-new">
                         {detail}
                     </p>
                 )}
 
-                <div className="d-flex flex-wrap gap-3 mb-3">
-                    {period && (
-                        <span className="timeline-meta">
-                            <CalendarDays size={16} />
-                            {period}
-                        </span>
-                    )}
+                {/* Location */}
 
-                    {location && (
-                        <span className="timeline-meta">
-                            <MapPin size={16} />
-                            {location}
-                        </span>
-                    )}
-                </div>
+                {location && (
+                    <div className="timeline-location-new">
+                        <MapPin size={16} />
+                        {location}
+                    </div>
+                )}
 
-                <p className="text-muted-custom timeline-description mb-0">
-                    {description}
-                </p>
+                {/* Description */}
+
+                {description && (
+                    <p className="timeline-description-new">
+                        {description}
+                    </p>
+                )}
+
             </article>
+
         </div>
     );
 }

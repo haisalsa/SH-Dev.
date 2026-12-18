@@ -1,14 +1,35 @@
-
 function PageHeader({ title, subtitle }) {
     return (
-        <header className="page-header">
-            <h1 className="fw-bold">{title}</h1>
+        <header className="page-header-new">
+
+            <div
+                className="page-header-sparkles"
+                aria-hidden="true"
+            >
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+            </div>
+
+            <h1 className="page-header-title">
+                {title}
+            </h1>
 
             {subtitle && (
-                <p className="text-muted-custom fs-5 mb-0">
+                <p className="page-header-subtitle">
                     {subtitle}
                 </p>
             )}
+
+            <div
+                className="page-header-decoration"
+                aria-hidden="true"
+            >
+                <span />
+                <span>✦</span>
+                <span />
+            </div>
+
         </header>
     );
 }

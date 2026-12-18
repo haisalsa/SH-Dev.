@@ -1,218 +1,357 @@
-
+import { useCallback, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { GitHubIcon } from "../../components/BrandIcons";
+
 import {
     ArrowLeft,
-    Code2,
     ExternalLink,
     PlayCircle,
-    FolderCode
+    FolderCode,
+    CalendarDays,
+    Layers,
+    ImageOff
 } from "lucide-react";
 
 import PageHeader from "../../components/PageHeader";
-import { useCallback } from "react";
+import SectionHeading from "../../components/SectionHeading";
+
 import { getProjectBySlug } from "../../services/portfolioService";
 import useApi from "../../hooks/useApi";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import ErrorMessage from "../../components/ErrorMessage";
-import { formatDateRange } from "../../utils/formatDate";
 
 function ProjectDetails() {
-    
-const { slug } = useParams();
 
-const fetchProject = useCallback(
-    () => getProjectBySlug(slug),
-    [slug]
-);
+    const { slug } = useParams();
 
-const {
-    data: project,
-    loading,
-    error
-} = useApi(fetchProject);
+    const [failedThumbnail, setFailedThumbnail] =
+        useState(null);
 
-if (loading) {
-    return <LoadingSpinner message="Loading project..." />;
-}
+    const fetchProject = useCallback(
+        () => getProjectBySlug(slug),
+        [slug]
+    );
 
-if (error && error !== "No record found.") {
-    return <ErrorMessage message={error} />;
-}
+    const {
+        data: project,
+        loading,
+        error
+    } = useApi(fetchProject);
+
+    if (loading) {
+        return <LoadingSpinner message="Loading project..." />;
+    }
+
+    if (error && error !== "No record found.") {
+        return <ErrorMessage message={error} />;
+    }
 
     if (error || !project || !project.isPublished) {
         return (
-            <main className="container py-5 text-center">
+            <main className="public-page project-not-found">
+
+                <span className="project-not-found-icon">
+                    ✧
+                </span>
+
                 <h1>Project Not Found</h1>
 
-                <p className="text-muted-custom">
+                <p>
                     This project does not exist or is unavailable.
                 </p>
 
-                <Link to="/projects" className="btn btn-primary">
+                <Link
+                    to="/projects"
+                    className="hero-btn hero-btn-primary"
+                >
+                    <ArrowLeft size={18} />
                     Back to Projects
                 </Link>
+
             </main>
         );
     }
 
-    const period = formatDateRange(
-        project.startDate,
-        project.endDate
-    );
+    // Temporary fallback until the Year field
+    // is added to the backend in Phase 3.
+
+    const projectYear =
+        project.year ||
+        project.endDate?.slice(0, 4) ||
+        project.startDate?.slice(0, 4);
+
+    const images = project.images ?? [];
+    const skills = project.skills ?? [];
 
     return (
-        <main className="container pb-5">
+        <main className="public-page project-details-page">
 
-            <Link to="/projects" className="section-link mt-4">
-                <ArrowLeft size={18} className="me-2" />
+            {/* Back Button */}
+
+            <Link
+                to="/projects"
+                className="project-back-link"
+            >
+                <ArrowLeft size={18} />
                 Back to Projects
             </Link>
+
+            {/* Page Header */}
 
             <PageHeader
                 title={project.title}
                 subtitle={project.shortDescription}
             />
 
-            <div className="row g-4">
+            <div className="project-details-layout">
 
-                {/* Main Content */}
-                <div className="col-lg-8">
+                {/* MAIN CONTENT */}
 
-                    <div className="project-detail-thumbnail mb-4">
-                        {project.thumbnailUrl ? (
+                <div className="project-details-main">
+
+                    {/* Thumbnail */}
+
+                    <div className="project-cover-new">
+
+                        {project.thumbnailUrl &&
+                        failedThumbnail !== project.thumbnailUrl ? (
                             <img
                                 src={project.thumbnailUrl}
                                 alt={project.title}
+                                onError={() =>
+                                    setFailedThumbnail(
+                                        project.thumbnailUrl
+                                    )
+                                }
                             />
                         ) : (
-                            <FolderCode size={80} />
+                            <div className="project-cover-placeholder">
+                                <FolderCode size={80} />
+                            </div>
                         )}
+
+                        {project.isFeatured && (
+                            <span className="project-cover-featured">
+                                ✦ Featured Project
+                            </span>
+                        )}
+
+                        <span
+                            className="project-cover-sparkle"
+                            aria-hidden="true"
+                        >
+                            ✧
+                        </span>
+
                     </div>
 
-                    <h3 className="fw-bold mb-3">
-                        Project Overview
-                    </h3>
+                    {/* Project Overview */}
 
-                    <p className="text-muted-custom project-description">
-                        {project.description}
-                    </p>
+                    <section className="project-overview-new">
 
-                    {project.images.length > 0 && (
-                        <section className="mt-5">
-                            <h3 className="fw-bold mb-4">
-                                Project Gallery
-                            </h3>
+                        <SectionHeading
+                            title="Project Overview"
+                        />
 
-                            <div className="row g-3">
-                                {project.images.map((image) => (
-                                    <div
-                                        className="col-md-6"
+                        <p className="project-overview-description">
+                            {project.description}
+                        </p>
+
+                    </section>
+
+                    {/* Project Gallery */}
+
+                    {images.length > 0 && (
+                        <section className="project-gallery-new">
+
+                            <SectionHeading
+                                title="Project Gallery"
+                                subtitle="A closer look at the project."
+                            />
+
+                            <div className="project-gallery-grid">
+
+                                {images.map((image) => (
+                                    <GalleryImage
                                         key={image.id}
-                                    >
-                                        <img
-                                            src={image.imageUrl}
-                                            alt={image.caption || project.title}
-                                            className="gallery-image"
-                                            loading="lazy"
-                                        />
-
-                                        <p className="text-muted-custom small mt-2">
-                                            {image.caption}
-                                        </p>
-                                    </div>
+                                        image={image}
+                                        projectTitle={project.title}
+                                    />
                                 ))}
+
                             </div>
+
                         </section>
                     )}
+
                 </div>
 
-                {/* Project Information */}
-                <div className="col-lg-4">
-                    <aside className="project-info-card">
-                        <h4 className="fw-bold mb-4">
-                            Project Information
-                        </h4>
+                {/* PROJECT INFORMATION */}
 
-                        <p className="text-muted-custom small mb-1">
-                            Category
-                        </p>
+                <aside className="project-information-new">
 
-                        <p>{project.category}</p>
+                    <div className="project-information-heading">
 
-                        <p className="text-muted-custom small mb-1">
-                            My Role
-                        </p>
+                        <h3>Project Information</h3>
 
-                        <p>{project.role}</p>
+                        <span aria-hidden="true">✧</span>
 
-                        {period && (
-                            <>
-                                <p className="text-muted-custom small mb-1">
-                                    Duration
-                                </p>
+                    </div>
 
-                                <p>{period}</p>
-                            </>
+                    {/* Category */}
+
+                    {project.category && (
+                        <div className="project-information-item">
+
+                            <div className="project-information-label">
+                                <Layers size={16} />
+                                Category
+                            </div>
+
+                            <p>{project.category}</p>
+
+                        </div>
+                    )}
+
+                    {/* Year */}
+
+                    {projectYear && (
+                        <div className="project-information-item">
+
+                            <div className="project-information-label">
+                                <CalendarDays size={16} />
+                                Year
+                            </div>
+
+                            <p>{projectYear}</p>
+
+                        </div>
+                    )}
+
+                    {/* Technologies */}
+
+                    {skills.length > 0 && (
+                        <div className="project-technologies-new">
+
+                            <h4>Technologies Used</h4>
+
+                            <div className="project-technology-list">
+
+                                {skills.map((skill) => (
+                                    <span
+                                        className="project-technology-tag"
+                                        key={skill.id}
+                                    >
+                                        {skill.name}
+                                    </span>
+                                ))}
+
+                            </div>
+
+                        </div>
+                    )}
+
+                    {/* Project Links */}
+
+                    <div className="project-external-links">
+
+                        {project.demoUrl && (
+                            <a
+                                href={project.demoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hero-btn hero-btn-primary"
+                            >
+                                <ExternalLink size={18} />
+                                Live Demo
+                            </a>
                         )}
 
-                        <hr />
+                        {project.githubUrl && (
+                            <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hero-btn hero-btn-secondary"
+                            >
+                                <GitHubIcon size={18} />
+                                Source Code
+                            </a>
+                        )}
 
-                        <h5 className="mb-3">
-                            Technologies Used
-                        </h5>
+                        {project.videoUrl && (
+                            <a
+                                href={project.videoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hero-btn hero-btn-secondary"
+                            >
+                                <PlayCircle size={18} />
+                                Watch Demo
+                            </a>
+                        )}
 
-                        <div className="d-flex flex-wrap gap-2 mb-4">
-                            {project.skills.map((skill) => (
-                                <span
-                                    className="technology-tag"
-                                    key={skill.id}
-                                >
-                                    {skill.name}
-                                </span>
-                            ))}
-                        </div>
+                    </div>
 
-                        <div className="d-grid gap-2">
-                            {project.githubUrl && (
-                                <a
-                                    href={project.githubUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="btn btn-outline-light"
-                                >
-                                    <Code2 size={18} className="me-2" />
-                                    Source Code
-                                </a>
-                            )}
+                </aside>
 
-                            {project.demoUrl && (
-                                <a
-                                    href={project.demoUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="btn btn-primary"
-                                >
-                                    <ExternalLink size={18} className="me-2" />
-                                    Live Demo
-                                </a>
-                            )}
-
-                            {project.videoUrl && (
-                                <a
-                                    href={project.videoUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="btn btn-outline-light"
-                                >
-                                    <PlayCircle size={18} className="me-2" />
-                                    Watch Demo
-                                </a>
-                            )}
-                        </div>
-                    </aside>
-                </div>
             </div>
+
+            <p className="project-details-signature">
+                Every project tells a little story ♡
+            </p>
+
         </main>
+    );
+}
+
+/* Reusable Gallery Image */
+
+function GalleryImage({ image, projectTitle }) {
+
+    const [failedUrl, setFailedUrl] = useState(null);
+
+    const available =
+        image.imageUrl && failedUrl !== image.imageUrl;
+
+    return (
+        <figure className="project-gallery-item">
+
+            {available ? (
+                <a
+                    href={image.imageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-gallery-image"
+                    aria-label={`View ${image.caption || projectTitle} image`}
+                >
+                    <img
+                        src={image.imageUrl}
+                        alt={image.caption || projectTitle}
+                        loading="lazy"
+                        onError={() =>
+                            setFailedUrl(image.imageUrl)
+                        }
+                    />
+
+                    <span className="gallery-view-icon">
+                        <ExternalLink size={18} />
+                    </span>
+                </a>
+            ) : (
+                <div className="project-gallery-image gallery-placeholder">
+                    <ImageOff size={32} />
+                    <span>Image unavailable</span>
+                </div>
+            )}
+
+            {image.caption && (
+                <figcaption>
+                    {image.caption}
+                </figcaption>
+            )}
+
+        </figure>
     );
 }
 

@@ -285,3 +285,11 @@ body {
         animation: none;
     }
 }
+
+/* =========================
+   SMOOTH THEME TRANSITIONS
+========================= */
+
+:root {
+    --theme-transition-duration: 0.25s;
+}

@@ -16,3 +16,30 @@ export function formatDateRange(startDate, endDate) {
         endDate ? formatDate(endDate) : "Present"
     }`;
 }
+
+export function formatYearRange(startDate, endDate) {
+    const getYear = (date) => {
+        if (!date) return "";
+
+        const match = String(date).match(/^\d{4}/);
+
+        return match ? match[0] : "";
+    };
+
+    const startYear = getYear(startDate);
+    const endYear = getYear(endDate);
+
+    if (!startYear) {
+        return endYear;
+    }
+
+    if (!endYear) {
+        return `${startYear} — Present`;
+    }
+
+    if (startYear === endYear) {
+        return startYear;
+    }
+
+    return `${startYear} — ${endYear}`;
+}

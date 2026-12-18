@@ -1,20 +1,42 @@
-
+import { useState } from "react";
 import { Code2 } from "lucide-react";
 
-function SkillCard({ name, category }) {
+function SkillCard({ name, category, iconUrl }) {
+    const [failedIcon, setFailedIcon] = useState(null);
+
     return (
-        <div className="custom-card">
-            <Code2
-                size={32}
-                color="var(--color-primary)"
-                className="mb-3"
-            />
+        <div className="skill-card-new">
 
-            <h4>{name}</h4>
+            <span className="skill-card-sparkle" aria-hidden="true">
+                ✧
+            </span>
 
-            <p className="text-muted-custom mb-0">
+            <div className="skill-icon-wrapper">
+
+                {iconUrl && failedIcon !== iconUrl ? (
+                    <img
+                        src={iconUrl}
+                        alt=""
+                        className="skill-icon-image"
+                        onError={() => setFailedIcon(iconUrl)}
+                    />
+                ) : (
+                    <Code2
+                        size={30}
+                        className="skill-default-icon"
+                    />
+                )}
+
+            </div>
+
+            <h4 className="skill-card-name">
+                {name}
+            </h4>
+
+            <p className="skill-card-category">
                 {category}
             </p>
+
         </div>
     );
 }

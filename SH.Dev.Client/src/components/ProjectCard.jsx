@@ -1,41 +1,89 @@
-
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FolderCode, ArrowRight } from "lucide-react";
+import { FolderCode, ArrowUpRight } from "lucide-react";
 
 function ProjectCard({ project }) {
+    const [failedThumbnail, setFailedThumbnail] = useState(null);
+
     return (
-        <article className="custom-card project-card">
-            <div className="project-thumbnail">
-                {project.thumbnailUrl ? (
+        <article className="project-card-new">
+
+            {/* Project Thumbnail */}
+            <div className="project-thumbnail-new">
+
+                {project.thumbnailUrl &&
+                failedThumbnail !== project.thumbnailUrl ? (
                     <img
                         src={project.thumbnailUrl}
                         alt={project.title}
                         loading="lazy"
+                        onError={() =>
+                            setFailedThumbnail(project.thumbnailUrl)
+                        }
                     />
                 ) : (
-                    <FolderCode size={48} />
+                    <div className="project-thumbnail-placeholder">
+                        <FolderCode size={48} />
+                    </div>
                 )}
-            </div>
 
-            <div className="project-card-content">
-                <span className="project-category">
-                    {project.category}
+                {/* Featured Badge */}
+                {project.isFeatured && (
+                    <span className="project-featured-badge">
+                        ✦ Featured
+                    </span>
+                )}
+
+                <span
+                    className="project-thumbnail-sparkle"
+                    aria-hidden="true"
+                >
+                    ✧
                 </span>
 
-                <h4 className="mt-3">{project.title}</h4>
+            </div>
 
-                <p className="text-muted-custom">
+            {/* Project Information */}
+            <div className="project-content-new">
+
+                <div className="project-meta-new">
+
+                    {project.category && (
+                        <span className="project-category-new">
+                            {project.category}
+                        </span>
+                    )}
+
+                    {project.year && (
+                        <span className="project-year-new">
+                            {project.year}
+                        </span>
+                    )}
+
+                </div>
+
+                <h4 className="project-title-new">
+                    {project.title}
+                </h4>
+
+                <p className="project-description-new">
                     {project.shortDescription}
                 </p>
 
+                {/* Project Details Link */}
                 <Link
                     to={`/projects/${project.slug}`}
-                    className="section-link mt-auto"
+                    className="project-link-new"
                 >
-                    View Details
-                    <ArrowRight size={16} className="ms-2" />
+                    <span>View Project</span>
+
+                    <span className="project-link-icon">
+                        <ArrowUpRight size={18} />
+                    </span>
                 </Link>
+
             </div>
+
         </article>
     );
 }

@@ -1,50 +1,115 @@
-
 import { Link } from "react-router-dom";
 import { Mail, Code2 } from "lucide-react";
 
+import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
+import { getProfile } from "../services/portfolioService";
+import useApi from "../hooks/useApi";
+
 function Footer() {
+
     const currentYear = new Date().getFullYear();
 
+    const { data: profile } = useApi(getProfile);
+
     return (
-        <footer className="portfolio-footer py-4">
-            <div className="container">
-                <div className="row align-items-center g-3">
-                    <div className="col-md-4 text-center text-md-start">
-                        <Link to="/" className="footer-brand fw-bold">
-                            SH<span>.Dev</span>
-                        </Link>
+        <footer className="portfolio-footer-new">
 
-                        <p className="text-muted-custom small mb-0">
-                            Building through code.
-                        </p>
-                    </div>
+            {/* Decorative Divider */}
 
-                    <div className="col-md-4 text-center">
-                        <p className="text-muted-custom small mb-0">
-                            © {currentYear} SH.Dev.
-                            All rights reserved.
-                        </p>
-                    </div>
-
-                    <div className="col-md-4 d-flex justify-content-center justify-content-md-end gap-3">
-                        <Link
-                            to="/projects"
-                            className="social-link"
-                            aria-label="View projects"
-                        >
-                            <Code2 size={22} />
-                        </Link>
-
-                        <Link
-                            to="/contact"
-                            className="social-link"
-                            aria-label="Contact me"
-                        >
-                            <Mail size={22} />
-                        </Link>
-                    </div>
-                </div>
+            <div
+                className="footer-decoration"
+                aria-hidden="true"
+            >
+                <span />
+                <span className="footer-decoration-star">✦</span>
+                <span />
             </div>
+
+            <div className="portfolio-footer-inner">
+
+                {/* Branding */}
+
+                <div className="footer-brand-section">
+
+                    <Link
+                        to="/"
+                        className="footer-brand-new"
+                    >
+                        SH <span>✧</span>
+                    </Link>
+
+                    <p className="footer-tagline">
+                        Made with love & code.
+                    </p>
+
+                </div>
+
+                {/* Copyright */}
+
+                <div className="footer-copyright-section">
+
+                    <p className="footer-copyright">
+                        © {currentYear} SH. All rights reserved.
+                    </p>
+
+                    <p className="footer-signature">
+                        A little magic in every line ♡
+                    </p>
+
+                </div>
+
+                {/* Quick Links */}
+
+                <div className="footer-links-new">
+
+                    {profile?.githubUrl && (
+                        <a
+                            href={profile.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="footer-icon-link"
+                            aria-label="GitHub profile"
+                            title="GitHub"
+                        >
+                            <GitHubIcon size={20} />
+                        </a>
+                    )}
+
+                    {profile?.linkedinUrl && (
+                        <a
+                            href={profile.linkedinUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="footer-icon-link"
+                            aria-label="LinkedIn profile"
+                            title="LinkedIn"
+                        >
+                            <LinkedInIcon size={20} />
+                        </a>
+                    )}
+
+                    <Link
+                        to="/projects"
+                        className="footer-icon-link"
+                        aria-label="View projects"
+                        title="View projects"
+                    >
+                        <Code2 size={20} />
+                    </Link>
+
+                    <Link
+                        to="/contact"
+                        className="footer-icon-link"
+                        aria-label="Contact me"
+                        title="Contact me"
+                    >
+                        <Mail size={20} />
+                    </Link>
+
+                </div>
+
+            </div>
+
         </footer>
     );
 }

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 import PageHeader from "../../components/PageHeader";
@@ -11,69 +10,106 @@ import LoadingSpinner from "../../components/LoadingSpinner";
 import ErrorMessage from "../../components/ErrorMessage";
 
 function Projects() {
-    
-const [selected, setSelected] = useState("All");
+    const [selected, setSelected] = useState("All");
 
-const { data, loading, error } = useApi(getProjects);
+    const { data, loading, error } = useApi(getProjects);
 
-if (loading) {
-    return <LoadingSpinner message="Loading projects..." />;
-}
+    if (loading) {
+        return <LoadingSpinner message="Loading projects..." />;
+    }
 
-if (error) {
-    return <ErrorMessage message={error} />;
-}
+    if (error) {
+        return <ErrorMessage message={error} />;
+    }
 
-const publishedProjects = (data ?? [])
-    .filter(project => project.isPublished);
-
-const categories = [
-    "All",
-    ...new Set(
-        publishedProjects.map(project => project.category)
-    )
-];
-
-const filteredProjects =
-    selected === "All"
-        ? publishedProjects
-        : publishedProjects.filter(
-            project => project.category === selected
+    const publishedProjects = (data ?? [])
+        .filter(project => project.isPublished)
+        .sort((a, b) =>
+            (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
         );
 
+    const categories = [
+        "All",
+        ...new Set(
+            publishedProjects
+                .map(project => project.category)
+                .filter(Boolean)
+        )
+    ];
+
+    const activeCategory = categories.includes(selected)
+        ? selected
+        : "All";
+
+    const filteredProjects =
+        activeCategory === "All"
+            ? publishedProjects
+            : publishedProjects.filter(
+                project => project.category === activeCategory
+            );
+
     return (
-        <main className="container pb-5">
+        <main className="public-page projects-page-new">
+
             <PageHeader
                 title="My Projects"
-                subtitle="Explore the applications and systems I have developed."
+                subtitle="Little ideas turned into real things, one line of code at a time."
             />
 
-            <CategoryFilter
-                categories={categories}
-                selected={selected}
-                onChange={setSelected}
-            />
+            {/* Category Filter */}
 
-            <p className="text-muted-custom mb-4">
-                Showing {filteredProjects.length} projects
-            </p>
+            <div className="projects-filter-wrapper">
 
-            <div className="row g-4">
-                {filteredProjects.map((project) => (
-                    <div
-                        className="col-12 col-md-6 col-lg-4"
-                        key={project.id}
-                    >
-                        <ProjectCard project={project} />
-                    </div>
-                ))}
+                <CategoryFilter
+                    categories={categories}
+                    selected={activeCategory}
+                    onChange={setSelected}
+                />
+
             </div>
 
-            {filteredProjects.length === 0 && (
-                <p className="text-muted-custom text-center py-5">
-                    No projects found.
+            {/* Projects Counter */}
+
+            <div className="projects-summary">
+
+                <p
+                    className="projects-count"
+                    aria-live="polite"
+                >
+                    Showing <strong>{filteredProjects.length}</strong>
+                    {" "}of {publishedProjects.length} projects
                 </p>
+
+                <span className="projects-summary-label">
+                    ✧ Made with love & code
+                </span>
+
+            </div>
+
+            {/* Projects Grid */}
+
+            {filteredProjects.length > 0 ? (
+                <section className="projects-page-grid">
+
+                    {filteredProjects.map((project) => (
+                        <ProjectCard
+                            key={project.id}
+                            project={project}
+                        />
+                    ))}
+
+                </section>
+            ) : (
+                <div className="timeline-empty">
+                    <span>✧</span>
+                    <p>No projects found.</p>
+                </div>
             )}
+
+            <p className="projects-signature">
+                Built with curiosity, patience & a little magic ♡
+            </p>
+
         </main>
     );
 }

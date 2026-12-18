@@ -1,11 +1,11 @@
-
 import { Link } from "react-router-dom";
 import {
     MapPin,
     GraduationCap,
     Code2,
-    Download,
-    ArrowRight
+    FileText,
+    ArrowRight,
+    Mail
 } from "lucide-react";
 
 import PageHeader from "../../components/PageHeader";
@@ -17,123 +17,204 @@ import LoadingSpinner from "../../components/LoadingSpinner";
 import ErrorMessage from "../../components/ErrorMessage";
 
 function About() {
-const {
-    data: profile,
-    loading,
-    error
-} = useApi(getProfile);
+    const {
+        data: profile,
+        loading,
+        error
+    } = useApi(getProfile);
 
-if (loading) {
-    return <LoadingSpinner message="Loading profile..." />;
-}
+    if (loading) {
+        return <LoadingSpinner message="Loading profile..." />;
+    }
 
-if (error) {
-    return <ErrorMessage message={error} />;
-}
+    if (error) {
+        return <ErrorMessage message={error} />;
+    }
 
     return (
-        <main className="container pb-5">
+        <main className="public-page about-page-new">
+
             <PageHeader
                 title="About Me"
-                subtitle="Get to know more about me and my journey."
+                subtitle="A little more about who I am and what I do."
             />
 
-            <section className="row align-items-center g-5 mb-5">
-                <div className="col-lg-4 d-flex justify-content-center">
-                    <div className="hero-profile">
-                        {profile.profileImageUrl ? (
-                            <img
-                                src={profile.profileImageUrl}
-                                alt={profile.fullName}
-                            />
-                        ) : (
-                            <span>SH</span>
-                        )}
+            {/* Personal Introduction */}
+
+            <section className="about-page-intro">
+
+                <div className="about-page-portrait">
+
+                    <div className="portrait-back" />
+
+                    <div className="portrait-front">
+
+                        <div className="portrait-image">
+
+                            {profile.aboutImageUrl ||
+                            profile.profileImageUrl ? (
+                                <img
+                                    src={
+                                        profile.aboutImageUrl ||
+                                        profile.profileImageUrl
+                                    }
+                                    alt={profile.fullName}
+                                />
+                            ) : (
+                                <span>SH</span>
+                            )}
+
+                        </div>
+
+                        <p className="portrait-caption">
+                            THAT'S ME ♡
+                        </p>
+
                     </div>
+
+                    <span
+                        className="portrait-sparkle-one"
+                        aria-hidden="true"
+                    >
+                        ✦
+                    </span>
+
+                    <span
+                        className="portrait-sparkle-two"
+                        aria-hidden="true"
+                    >
+                        ✧
+                    </span>
+
                 </div>
 
-                <div className="col-lg-8">
-                    <h2 className="fw-bold">
-                        Hi, I'm {profile.fullName}.
+                <div className="about-page-information">
+
+                    <p className="section-eyebrow">
+                        THE GIRL BEHIND THE CODE
+                    </p>
+
+                    <h2 className="portfolio-section-title">
+                        Hi, I'm <span>{profile.fullName}.</span>
                     </h2>
 
-                    <h4 className="hero-headline">
+                    <p className="about-page-headline">
                         {profile.headline}
-                    </h4>
+                    </p>
 
-                    <p className="text-muted-custom fs-5">
+                    <p className="about-page-bio">
                         {profile.shortBio}
                     </p>
 
-                    <p className="text-muted-custom">
+                    <p className="about-page-description">
                         {profile.aboutMe}
                     </p>
 
-                    <Link
-                        to="/resume"
-                        className="btn btn-primary mt-3"
-                    >
-                        <Download size={18} className="me-2" />
-                        View My Resume
-                    </Link>
-                </div>
-            </section>
-
-            <section className="row g-4 mb-5">
-                <div className="col-md-4">
-                    <div className="custom-card">
-                        <MapPin className="info-icon" size={28} />
-
-                        <h5 className="mt-3">Location</h5>
-
-                        <p className="text-muted-custom mb-0">
-                            {profile.location}
-                        </p>
-                    </div>
-                </div>
-
-                <div className="col-md-4">
-                    <div className="custom-card">
-                        <GraduationCap
-                            className="info-icon"
-                            size={28}
-                        />
-
-                        <h5 className="mt-3">Education</h5>
-
-                        <p className="text-muted-custom">
-                            Computer Science
-                        </p>
+                    <div className="about-page-actions">
 
                         <Link
-                            to="/education"
-                            className="section-link"
+                            to="/resume"
+                            className="hero-btn hero-btn-primary"
                         >
-                            View Education
-                            <ArrowRight size={16} className="ms-2" />
+                            <FileText size={18} />
+                            View My Resume
                         </Link>
+
+                        <Link
+                            to="/contact"
+                            className="hero-btn hero-btn-secondary"
+                        >
+                            <Mail size={18} />
+                            Contact Me
+                        </Link>
+
                     </div>
+
                 </div>
 
-                <div className="col-md-4">
-                    <div className="custom-card">
-                        <Code2 className="info-icon" size={28} />
+            </section>
 
-                        <h5 className="mt-3">Specialization</h5>
+            {/* Personal Information Cards */}
 
-                        <p className="text-muted-custom">
-                            Web and Mobile Development
-                        </p>
+            <section className="about-info-grid">
 
-                        <Link to="/skills" className="section-link">
-                            View Skills
-                            <ArrowRight size={16} className="ms-2" />
-                        </Link>
+                <article className="about-info-card">
+
+                    <span
+                        className="about-info-sparkle"
+                        aria-hidden="true"
+                    >
+                        ✧
+                    </span>
+
+                    <div className="about-info-icon">
+                        <MapPin size={26} />
                     </div>
-                </div>
+
+                    <h3>Location</h3>
+
+                    <p>{profile.location}</p>
+
+                </article>
+
+                <article className="about-info-card">
+
+                    <span
+                        className="about-info-sparkle"
+                        aria-hidden="true"
+                    >
+                        ✧
+                    </span>
+
+                    <div className="about-info-icon">
+                        <GraduationCap size={26} />
+                    </div>
+
+                    <h3>Education</h3>
+
+                    <p>Computer Science</p>
+
+                    <Link
+                        to="/education"
+                        className="about-info-link"
+                    >
+                        View Education
+                        <ArrowRight size={16} />
+                    </Link>
+
+                </article>
+
+                <article className="about-info-card">
+
+                    <span
+                        className="about-info-sparkle"
+                        aria-hidden="true"
+                    >
+                        ✧
+                    </span>
+
+                    <div className="about-info-icon">
+                        <Code2 size={26} />
+                    </div>
+
+                    <h3>Specialization</h3>
+
+                    <p>Web and Mobile Development</p>
+
+                    <Link
+                        to="/skills"
+                        className="about-info-link"
+                    >
+                        View Skills
+                        <ArrowRight size={16} />
+                    </Link>
+
+                </article>
+
             </section>
 
             <ContactCTA />
+
         </main>
     );
 }

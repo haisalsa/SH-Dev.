@@ -1,14 +1,19 @@
-
 import { useState } from "react";
+
 import {
     Mail,
     MapPin,
     Send,
-    ExternalLink,
-    Code2
+    ExternalLink
 } from "lucide-react";
 
+import {
+    GitHubIcon,
+    LinkedInIcon
+} from "../../components/BrandIcons";
+
 import PageHeader from "../../components/PageHeader";
+
 import {
     getProfile,
     sendContactMessage
@@ -26,283 +31,415 @@ const initialForm = {
 };
 
 function Contact() {
-    
-const [form, setForm] = useState(initialForm);
-const [feedback, setFeedback] = useState("");
-const [feedbackType, setFeedbackType] = useState("");
-const [submitting, setSubmitting] = useState(false);
 
-const {
-    data: profile,
-    loading,
-    error
-} = useApi(getProfile);
+    const [form, setForm] = useState(initialForm);
+    const [feedback, setFeedback] = useState("");
+    const [feedbackType, setFeedbackType] = useState("");
+    const [submitting, setSubmitting] = useState(false);
 
-function handleChange(event) {
-    const { name, value } = event.target;
+    const {
+        data: profile,
+        loading,
+        error
+    } = useApi(getProfile);
 
-    setForm(previous => ({
-        ...previous,
-        [name]: value
-    }));
+    function handleChange(event) {
 
-    setFeedback("");
-}
+        const { name, value } = event.target;
 
-async function handleSubmit(event) {
-    event.preventDefault();
+        setForm(previous => ({
+            ...previous,
+            [name]: value
+        }));
 
-    if (submitting) return;
+        setFeedback("");
+    }
 
-    setSubmitting(true);
-    setFeedback("");
+    async function handleSubmit(event) {
 
-    try {
-        await sendContactMessage(form);
+        event.preventDefault();
 
-        setFeedback("Your message has been sent successfully!");
-        setFeedbackType("success");
-        setForm({ ...initialForm });
-    } catch (error) {
-    console.error(error);
+        if (submitting) return;
 
-    if (error.response?.status === 429) {
-        setFeedback(
-            "Too many messages submitted. Please try again later."
-        );
-    } else {
-        setFeedback(
-            "Unable to send your message. Please try again."
+        const cleanedForm = {
+            senderName: form.senderName.trim(),
+            senderEmail: form.senderEmail.trim(),
+            subject: form.subject.trim(),
+            message: form.message.trim()
+        };
+
+        if (Object.values(cleanedForm).some(value => !value)) {
+            setFeedback("Please complete all fields.");
+            setFeedbackType("danger");
+            return;
+        }
+
+        setSubmitting(true);
+        setFeedback("");
+
+        try {
+
+            await sendContactMessage(cleanedForm);
+
+            setFeedback(
+                "Your message has been sent successfully! Thank you ♡"
+            );
+
+            setFeedbackType("success");
+            setForm({ ...initialForm });
+
+        } catch (error) {
+
+            console.error(error);
+
+            if (error.response?.status === 429) {
+                setFeedback(
+                    "Too many messages submitted. Please try again later."
+                );
+            } else {
+                setFeedback(
+                    "Unable to send your message. Please try again."
+                );
+            }
+
+            setFeedbackType("danger");
+
+        } finally {
+
+            setSubmitting(false);
+        }
+    }
+
+    if (loading) {
+        return (
+            <LoadingSpinner
+                message="Loading contact information..."
+            />
         );
     }
 
-    setFeedbackType("danger");
-    } finally {
-        setSubmitting(false);
+    if (error) {
+        return <ErrorMessage message={error} />;
     }
-}
-
-if (loading) {
-    return <LoadingSpinner message="Loading contact information..." />;
-}
-
-if (error) {
-    return <ErrorMessage message={error} />;
-}
 
     return (
-        <main className="container pb-5">
+        <main className="public-page contact-page-new">
+
             <PageHeader
-                title="Contact Me"
-                subtitle="Have a question or an opportunity? Let's get in touch."
+                title="Let's Connect"
+                subtitle="Something wonderful starts with a little hello."
             />
 
-            <div className="row g-4">
+            <div className="contact-page-layout">
 
-                {/* Contact Information */}
-                <div className="col-lg-5">
-                    <div className="contact-panel">
-                        <h3 className="fw-bold mb-3">
-                            Let's Connect
-                        </h3>
+                {/* CONTACT INFORMATION */}
 
-                        <p className="text-muted-custom mb-4">
-                            I am open to career opportunities,
-                            collaborations and professional connections.
-                        </p>
+                <aside className="contact-info-panel-new">
 
-                        {profile.email && (
-                            <div className="contact-info-item">
-                                <Mail className="info-icon" />
+                    <div className="contact-panel-decoration"
+                         aria-hidden="true">
 
-                                <div>
-                                    <h6>Email</h6>
+                        <span>✧</span>
+
+                        <div className="contact-panel-envelope">
+                            <Mail size={42} />
+                            <span>♡</span>
+                        </div>
+
+                        <span>✦</span>
+
+                    </div>
+
+                    <h2>Say hello!</h2>
+
+                    <p className="contact-panel-description">
+                        I'm open to career opportunities,
+                        collaborations and professional connections.
+                        I'd love to hear from you!
+                    </p>
+
+                    <div className="contact-info-list">
+
+                        {/* Email */}
+
+                        {profile?.email && (
+                            <div className="contact-info-row">
+
+                                <div className="contact-info-icon-new">
+                                    <Mail size={22} />
+                                </div>
+
+                                <div className="contact-info-text">
+
+                                    <h3>Email</h3>
+
                                     <a href={`mailto:${profile.email}`}>
                                         {profile.email}
                                     </a>
+
                                 </div>
+
                             </div>
                         )}
 
-                        <div className="contact-info-item">
-                            <MapPin className="info-icon" />
+                        {/* Location */}
 
-                            <div>
-                                <h6>Location</h6>
-                                <p className="text-muted-custom mb-0">
-                                    {profile.location}
-                                </p>
+                        {profile?.location && (
+                            <div className="contact-info-row">
+
+                                <div className="contact-info-icon-new">
+                                    <MapPin size={22} />
+                                </div>
+
+                                <div className="contact-info-text">
+
+                                    <h3>Location</h3>
+
+                                    <p>{profile.location}</p>
+
+                                </div>
+
                             </div>
-                        </div>
+                        )}
 
-                        {profile.githubUrl && (
-                            <div className="contact-info-item">
-                                <Code2 className="info-icon" />
+                        {/* GitHub */}
 
-                                <div>
-                                    <h6>GitHub</h6>
+                        {profile?.githubUrl && (
+                            <div className="contact-info-row">
+
+                                <div className="contact-info-icon-new">
+                                    <GitHubIcon size={22} />
+                                </div>
+
+                                <div className="contact-info-text">
+
+                                    <h3>GitHub</h3>
+
                                     <a
                                         href={profile.githubUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
                                         View Profile
-                                        <ExternalLink
-                                            size={14}
-                                            className="ms-2"
-                                        />
+                                        <ExternalLink size={14} />
                                     </a>
+
                                 </div>
+
                             </div>
                         )}
 
-                        {profile.linkedinUrl && (
-                            <div className="contact-info-item">
-                                <ExternalLink className="info-icon" />
+                        {/* LinkedIn */}
 
-                                <div>
-                                    <h6>LinkedIn</h6>
+                        {profile?.linkedinUrl && (
+                            <div className="contact-info-row">
+
+                                <div className="contact-info-icon-new">
+                                    <LinkedInIcon size={22} />
+                                </div>
+
+                                <div className="contact-info-text">
+
+                                    <h3>LinkedIn</h3>
+
                                     <a
                                         href={profile.linkedinUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
-                                        View Profile
+                                        Let's Connect
+                                        <ExternalLink size={14} />
                                     </a>
+
                                 </div>
+
                             </div>
                         )}
+
                     </div>
-                </div>
 
-                {/* Contact Form */}
-                <div className="col-lg-7">
-                    <div className="contact-panel">
-                        <h3 className="fw-bold mb-4">
-                            Send a Message
-                        </h3>
+                    <p className="contact-panel-signature">
+                        A little hello goes a long way ♡
+                    </p>
 
-                        <form onSubmit={handleSubmit}>
+                </aside>
 
-                            <div className="mb-3">
-                                <label
-                                    htmlFor="senderName"
-                                    className="form-label"
-                                >
-                                    Full Name
-                                </label>
+                {/* CONTACT FORM */}
 
-                                <input
-                                    id="senderName"
-                                    name="senderName"
-                                    type="text"
-                                    className="form-control portfolio-input"
-                                    placeholder="Your full name"
-                                    value={form.senderName}
-                                    onChange={handleChange}
-                                    maxLength={100}
-                                    required
-                                />
-                            </div>
+                <section className="contact-form-panel-new">
 
-                            <div className="mb-3">
-                                <label
-                                    htmlFor="senderEmail"
-                                    className="form-label"
-                                >
-                                    Email Address
-                                </label>
+                    <div className="contact-form-heading">
 
-                                <input
-                                    id="senderEmail"
-                                    name="senderEmail"
-                                    type="email"
-                                    className="form-control portfolio-input"
-                                    placeholder="you@example.com"
-                                    value={form.senderEmail}
-                                    onChange={handleChange}
-                                    maxLength={254}
-                                    required
-                                />
-                            </div>
+                        <h2>Send a little message.</h2>
 
-                            <div className="mb-3">
-                                <label
-                                    htmlFor="subject"
-                                    className="form-label"
-                                >
-                                    Subject
-                                </label>
+                        <span aria-hidden="true">✧</span>
 
-                                <input
-                                    id="subject"
-                                    name="subject"
-                                    type="text"
-                                    className="form-control portfolio-input"
-                                    placeholder="What is your message about?"
-                                    value={form.subject}
-                                    onChange={handleChange}
-                                    maxLength={200}
-                                    required
-                                />
-                            </div>
-
-                            <div className="mb-4">
-                                <label
-                                    htmlFor="message"
-                                    className="form-label"
-                                >
-                                    Message
-                                </label>
-
-                                <textarea
-                                    id="message"
-                                    name="message"
-                                    className="form-control portfolio-input"
-                                    placeholder="Write your message here..."
-                                    rows={6}
-                                    value={form.message}
-                                    onChange={handleChange}
-                                    maxLength={3000}
-                                    required
-                                />
-
-                                <p className="text-muted-custom small text-end mt-1">
-                                    {form.message.length}/3000
-                                </p>
-                            </div>
-
-                            {feedback && (
-    <div
-        className={`alert alert-${feedbackType}`}
-        role="alert"
-    >
-        {feedback}
-    </div>
-)}
-                            
-<button
-    type="submit"
-    className="btn btn-primary"
-    disabled={submitting}
->
-    {submitting ? (
-        <>
-            <span className="spinner-border spinner-border-sm me-2" />
-            Sending...
-        </>
-    ) : (
-        <>
-            <Send size={18} className="me-2" />
-            Send Message
-        </>
-    )}
-</button>
-
-                        </form>
                     </div>
-                </div>
+
+                    <p className="contact-form-description">
+                        Have something in mind? Leave me a message below.
+                    </p>
+
+                    <form
+                        onSubmit={handleSubmit}
+                        className="contact-form-new"
+                        aria-busy={submitting}
+                    >
+
+                        {/* Full Name */}
+
+                        <div className="contact-form-field">
+
+                            <label htmlFor="senderName">
+                                Full Name
+                            </label>
+
+                            <input
+                                id="senderName"
+                                name="senderName"
+                                type="text"
+                                placeholder="Your full name"
+                                value={form.senderName}
+                                onChange={handleChange}
+                                maxLength={100}
+                                autoComplete="name"
+                                disabled={submitting}
+                                required
+                            />
+
+                        </div>
+
+                        {/* Email */}
+
+                        <div className="contact-form-field">
+
+                            <label htmlFor="senderEmail">
+                                Email Address
+                            </label>
+
+                            <input
+                                id="senderEmail"
+                                name="senderEmail"
+                                type="email"
+                                placeholder="you@example.com"
+                                value={form.senderEmail}
+                                onChange={handleChange}
+                                maxLength={254}
+                                autoComplete="email"
+                                disabled={submitting}
+                                required
+                            />
+
+                        </div>
+
+                        {/* Subject */}
+
+                        <div className="contact-form-field">
+
+                            <label htmlFor="subject">
+                                Subject
+                            </label>
+
+                            <input
+                                id="subject"
+                                name="subject"
+                                type="text"
+                                placeholder="What's on your mind?"
+                                value={form.subject}
+                                onChange={handleChange}
+                                maxLength={200}
+                                disabled={submitting}
+                                required
+                            />
+
+                        </div>
+
+                        {/* Message */}
+
+                        <div className="contact-form-field">
+
+                            <label htmlFor="message">
+                                Message
+                            </label>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                placeholder="Write something here..."
+                                rows={6}
+                                value={form.message}
+                                onChange={handleChange}
+                                maxLength={3000}
+                                disabled={submitting}
+                                required
+                            />
+
+                            <p className="contact-character-count">
+                                {form.message.length}/3000
+                            </p>
+
+                        </div>
+
+                        {/* Feedback */}
+
+                        {feedback && (
+                            <div
+                                className={`contact-feedback ${feedbackType}`}
+                                role={
+                                    feedbackType === "danger"
+                                        ? "alert"
+                                        : "status"
+                                }
+                            >
+                                <span aria-hidden="true">
+                                    {feedbackType === "success"
+                                        ? "♡"
+                                        : "!"}
+                                </span>
+
+                                {feedback}
+
+                            </div>
+                        )}
+
+                        {/* Submit Button */}
+
+                        <button
+                            type="submit"
+                            className="hero-btn hero-btn-primary contact-submit-btn"
+                            disabled={submitting}
+                        >
+
+                            {submitting ? (
+                                <>
+                                    <span
+                                        className="contact-sending-cat"
+                                        aria-hidden="true"
+                                    >
+                                        🐱
+                                    </span>
+
+                                    Sending...
+                                </>
+                            ) : (
+                                <>
+                                    <Send size={18} />
+                                    Send Message
+                                </>
+                            )}
+
+                        </button>
+
+                    </form>
+
+                </section>
+
             </div>
+
+            <p className="contact-page-signature">
+                Sending a little happiness your way ♡
+            </p>
+
         </main>
     );
 }

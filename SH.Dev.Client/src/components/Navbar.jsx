@@ -1,10 +1,35 @@
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useState, useRef } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 function Navbar() {
+
     const [isOpen, setIsOpen] = useState(false);
+
+    const navigate = useNavigate();
+
+    const sparkleClicks = useRef([]);
+
+    function handleSecretShortcut() {
+
+        const now = Date.now();
+
+        sparkleClicks.current = sparkleClicks.current.filter(
+            (time) => now - time <= 1000
+        );
+
+        sparkleClicks.current.push(now);
+
+        if (sparkleClicks.current.length >= 3) {
+
+            sparkleClicks.current = [];
+
+            setIsOpen(false);
+
+            navigate("/admin");
+        }
+    }
 
     const navLinks = [
         { name: "Home", path: "/" },
@@ -18,55 +43,94 @@ function Navbar() {
     ];
 
     return (
-        <nav className="navbar navbar-expand-lg portfolio-navbar sticky-top">
-            <div className="container">
+        <nav className="portfolio-header">
 
-                <Link
-                    to="/"
-                    className="navbar-brand fw-bold"
-                    onClick={() => setIsOpen(false)}
+            <div className="portfolio-header-inner">
+
+                {/* Branding */}
+
+                <div className="portfolio-brand-group">
+
+                    <div className="portfolio-brand-top">
+
+                        <Link
+                            to="/"
+                            className="portfolio-brand"
+                            onClick={() => setIsOpen(false)}
+                        >
+                            <span className="brand-name">
+                                SH
+                            </span>
+                        </Link>
+
+                        <button
+                            type="button"
+                            className="brand-sparkle secret-admin-trigger"
+                            onClick={handleSecretShortcut}
+                            aria-label="Portfolio sparkle"
+                        >
+                            ✧
+                        </button>
+
+                    </div>
+
+                    <Link
+                        to="/"
+                        className="brand-subtitle"
+                        onClick={() => setIsOpen(false)}
+                    >
+                        PORTFOLIO
+                    </Link>
+
+                </div>
+
+                {/* Navigation */}
+
+                <div
+                    id="portfolioNavigation"
+                    className={`portfolio-nav-links ${isOpen ? "is-open" : ""}`}
                 >
-                    SH <span>✧</span>
-                </Link>
+                    {navLinks.map((link) => (
+                        <NavLink
+                            key={link.path}
+                            to={link.path}
+                            end={link.path === "/"}
+                            className="portfolio-nav-link"
+                            onClick={() => setIsOpen(false)}
+                        >
+                            {link.name}
 
-                <div className="d-flex align-items-center gap-2 order-lg-last ms-auto ms-lg-3">
+                            <span
+                                className="nav-sparkle"
+                                aria-hidden="true"
+                            >
+                                ✦
+                            </span>
+                        </NavLink>
+                    ))}
+                </div>
+
+                {/* Header Actions */}
+
+                <div className="portfolio-header-actions">
 
                     <ThemeToggle />
 
                     <button
                         type="button"
-                        className="navbar-toggler"
+                        className="portfolio-menu-toggle"
                         onClick={() => setIsOpen(!isOpen)}
-                        aria-label="Toggle navigation"
+                        aria-label={isOpen ? "Close navigation" : "Open navigation"}
                         aria-expanded={isOpen}
                         aria-controls="portfolioNavigation"
                     >
-                        {isOpen ? <X size={24} /> : <Menu size={24} />}
+                        {isOpen ? <X size={22} /> : <Menu size={22} />}
                     </button>
 
                 </div>
 
-                <div
-                    id="portfolioNavigation"
-                    className={`collapse navbar-collapse ${isOpen ? "show" : ""}`}
-                >
-                    <ul className="navbar-nav ms-auto gap-lg-2">
-                        {navLinks.map((link) => (
-                            <li className="nav-item" key={link.path}>
-                                <NavLink
-                                    to={link.path}
-                                    end={link.path === "/"}
-                                    className="nav-link"
-                                    onClick={() => setIsOpen(false)}
-                                >
-                                    {link.name}
-                                </NavLink>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-
             </div>
+
         </nav>
     );
 }
