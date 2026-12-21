@@ -1,5 +1,4 @@
-﻿
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using SH.Dev.Api.Data;
 using SH.Dev.Api.Models;
 using SH.Dev.Api.DTOs;
@@ -25,6 +24,7 @@ public class ProfileService
             ShortBio = profile.ShortBio,
             AboutMe = profile.AboutMe,
             ProfileImageUrl = profile.ProfileImageUrl,
+            AboutImageUrl = profile.AboutImageUrl,
             Email = profile.Email,
             Location = profile.Location,
             GithubUrl = profile.GithubUrl,
@@ -33,13 +33,16 @@ public class ProfileService
         };
     }
 
-    private static void ApplyDto(Profile profile, SaveProfileDto dto)
+    private static void ApplyDto(
+        Profile profile,
+        SaveProfileDto dto)
     {
         profile.FullName = dto.FullName.Trim();
         profile.Headline = dto.Headline.Trim();
         profile.ShortBio = dto.ShortBio;
         profile.AboutMe = dto.AboutMe;
         profile.ProfileImageUrl = dto.ProfileImageUrl;
+        profile.AboutImageUrl = dto.AboutImageUrl;
         profile.Email = dto.Email.Trim();
         profile.Location = dto.Location;
         profile.GithubUrl = dto.GithubUrl;
@@ -51,10 +54,13 @@ public class ProfileService
     {
         var profile = await _context.Profiles.FindAsync(1);
 
-        return profile == null ? null : MapToDto(profile);
+        return profile == null
+            ? null
+            : MapToDto(profile);
     }
 
-    public async Task<ProfileDto?> CreateProfileAsync(SaveProfileDto dto)
+    public async Task<ProfileDto?> CreateProfileAsync(
+        SaveProfileDto dto)
     {
         if (await _context.Profiles.AnyAsync())
             return null;
@@ -64,12 +70,14 @@ public class ProfileService
         ApplyDto(profile, dto);
 
         _context.Profiles.Add(profile);
+
         await _context.SaveChangesAsync();
 
         return MapToDto(profile);
     }
 
-    public async Task<bool> UpdateProfileAsync(SaveProfileDto dto)
+    public async Task<bool> UpdateProfileAsync(
+        SaveProfileDto dto)
     {
         var profile = await _context.Profiles.FindAsync(1);
 

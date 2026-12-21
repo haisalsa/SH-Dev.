@@ -1,6 +1,3 @@
-
-import { Link } from "react-router-dom";
-
 import {
     Code2,
     FolderCode,
@@ -9,17 +6,66 @@ import {
     FileText,
     Mail,
     User,
-    ArrowRight
+    ExternalLink
 } from "lucide-react";
 
+import DashboardWelcome from "../../components/admin/DashboardWelcome";
 import StatCard from "../../components/admin/StatCard";
+import QuickActionCard from "../../components/admin/QuickActionCard";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import ErrorMessage from "../../components/ErrorMessage";
 
 import useApi from "../../hooks/useApi";
 import { getDashboardStats } from "../../services/adminService";
 
+const quickActions = [
+    {
+        title: "Edit Profile",
+        description: "Update your personal information.",
+        icon: User,
+        link: "/admin/profile",
+        accent: "purple"
+    },
+    {
+        title: "Manage Skills",
+        description: "Showcase your technical skills.",
+        icon: Code2,
+        link: "/admin/skills",
+        accent: "pink"
+    },
+    {
+        title: "Manage Projects",
+        description: "Update your creative work.",
+        icon: FolderCode,
+        link: "/admin/projects",
+        accent: "purple"
+    },
+    {
+        title: "Manage Resume",
+        description: "Keep your resume up to date.",
+        icon: FileText,
+        link: "/admin/resume",
+        accent: "pink"
+    },
+    {
+        title: "View Messages",
+        description: "Check your portfolio inbox.",
+        icon: Mail,
+        link: "/admin/messages",
+        accent: "purple"
+    },
+    {
+        title: "View Portfolio",
+        description: "Visit your little digital world.",
+        icon: ExternalLink,
+        link: "/",
+        accent: "pink",
+        newTab: true
+    }
+];
+
 function Dashboard() {
+
     const {
         data,
         loading,
@@ -27,11 +73,23 @@ function Dashboard() {
     } = useApi(getDashboardStats);
 
     if (loading) {
-        return <LoadingSpinner message="Loading dashboard..." />;
+        return (
+            <LoadingSpinner
+                message="Loading dashboard..."
+            />
+        );
     }
 
     if (error) {
         return <ErrorMessage message={error} />;
+    }
+
+    if (!data) {
+        return (
+            <ErrorMessage
+                message="Dashboard statistics are unavailable."
+            />
+        );
     }
 
     const statistics = [
@@ -74,65 +132,91 @@ function Dashboard() {
     ];
 
     return (
-        <>
-            <div className="mb-4">
-                <h1 className="fw-bold">Dashboard</h1>
+        <div className="admin-dashboard-new">
 
-                <p className="text-muted-custom">
-                    Overview of your portfolio content.
-                </p>
-            </div>
+            {/* Welcome Banner */}
 
-            <div className="row g-4 mb-5">
-                {statistics.map(stat => (
-                    <div
-                        key={stat.title}
-                        className="col-md-6 col-xl-4"
-                    >
-                        <StatCard {...stat} />
-                    </div>
-                ))}
-            </div>
+            <DashboardWelcome />
 
-            <div className="admin-panel">
-                <h4 className="mb-4">Quick Actions</h4>
+            {/* Portfolio Overview */}
 
-                <div className="row g-3">
-                    <div className="col-md-4">
-                        <Link
-                            to="/admin/profile"
-                            className="quick-action"
-                        >
-                            <User size={22} />
-                            Edit Profile
-                            <ArrowRight size={18} />
-                        </Link>
-                    </div>
+            <section className="dashboard-section">
 
-                    <div className="col-md-4">
-                        <Link
-                            to="/admin/projects"
-                            className="quick-action"
-                        >
-                            <FolderCode size={22} />
-                            Manage Projects
-                            <ArrowRight size={18} />
-                        </Link>
-                    </div>
+                <div className="dashboard-section-heading">
 
-                    <div className="col-md-4">
-                        <Link
-                            to="/admin/messages"
-                            className="quick-action"
-                        >
-                            <Mail size={22} />
-                            View Messages
-                            <ArrowRight size={18} />
-                        </Link>
-                    </div>
+                    <span className="dashboard-eyebrow">
+                        01 — AT A GLANCE
+                    </span>
+
+                    <h2>Portfolio Overview</h2>
+
+                    <p>
+                        A quick look at your portfolio content.
+                    </p>
+
                 </div>
-            </div>
-        </>
+
+                <div className="dashboard-stat-grid">
+
+                    {statistics.map(stat => (
+
+                        <StatCard
+                            key={stat.title}
+                            {...stat}
+                        />
+
+                    ))}
+
+                </div>
+
+            </section>
+
+            {/* Quick Actions */}
+
+            <section className="dashboard-section">
+
+                <div className="dashboard-section-heading">
+
+                    <span className="dashboard-eyebrow">
+                        02 — GET THINGS DONE
+                    </span>
+
+                    <h2>
+                        Quick Actions
+
+                        <span className="quick-action-heading-sparkle">
+                            ✧
+                        </span>
+                    </h2>
+
+                    <p>
+                        A little shortcut to your everyday tasks.
+                    </p>
+
+                </div>
+
+                <div className="dashboard-quick-action-grid">
+
+                    {quickActions.map(action => (
+
+                        <QuickActionCard
+                            key={action.title}
+                            {...action}
+                        />
+
+                    ))}
+
+                </div>
+
+            </section>
+
+            {/* Dashboard Signature */}
+
+            <p className="dashboard-signature">
+                Managing your little digital world ♡
+            </p>
+
+        </div>
     );
 }
 

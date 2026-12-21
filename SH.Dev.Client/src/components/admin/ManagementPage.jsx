@@ -14,6 +14,7 @@ import formatFormData from "../../utils/formatFormData";
 import LoadingSpinner from "../LoadingSpinner";
 import ErrorMessage from "../ErrorMessage";
 import ProjectFields from "./ProjectFields";
+import FileUpload from "./FileUpload";
 
 function ManagementPage({ config }) {
   const [skills, setSkills] = useState([]);
@@ -27,6 +28,11 @@ function ManagementPage({ config }) {
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingFields, setUploadingFields] = useState({});
+
+  const isUploading = Object.values(uploadingFields).some(Boolean);
+
+  const isBusy = saving || isUploading;
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
   const [feedbackType, setFeedbackType] = useState("");
@@ -166,10 +172,24 @@ function ManagementPage({ config }) {
     }));
   }
 
+  function handleUploadChange(fieldName, fileUrl) {
+    setForm((previous) => ({
+      ...previous,
+      [fieldName]: fileUrl,
+    }));
+  }
+
+  function handleUploadingChange(fieldName, uploading) {
+    setUploadingFields((previous) => ({
+      ...previous,
+      [fieldName]: uploading,
+    }));
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
 
-    if (saving) return;
+    if (isBusy) return;
 
     setSaving(true);
     setFeedback("");
@@ -249,6 +269,25 @@ function ManagementPage({ config }) {
   );
 
   function renderField(field) {
+    if (field.type === "upload") {
+      return (
+        <FileUpload
+          label={field.label}
+          category={field.category}
+          value={form[field.name] ?? ""}
+          onChange={(fileUrl) => handleUploadChange(field.name, fileUrl)}
+          onUploadingChange={(uploading) =>
+            handleUploadingChange(field.name, uploading)
+          }
+          maxSizeMB={field.maxSizeMB}
+          fileType={field.fileType}
+          previewShape={field.previewShape}
+          description={field.description}
+          disabled={saving}
+        />
+      );
+    }
+
     const commonProps = {
       id: field.name,
       name: field.name,
@@ -307,7 +346,7 @@ function ManagementPage({ config }) {
           <button
             className="btn btn-primary"
             onClick={() => openForm()}
-            disabled={loading || saving || Boolean(error)}
+            disabled={loading || isBusy || Boolean(error)}
           >
             <Plus size={18} className="me-2" />
             Add {config.singular}
@@ -344,7 +383,7 @@ function ManagementPage({ config }) {
                   key={field.name}
                   className={field.type === "textarea" ? "col-12" : "col-md-6"}
                 >
-                  {field.type !== "checkbox" && (
+                  {field.type !== "checkbox" && field.type !== "upload" && (
                     <label htmlFor={field.name} className="form-label">
                       {field.label}
                     </label>
@@ -374,19 +413,23 @@ function ManagementPage({ config }) {
                 type="submit"
                 className="btn btn-primary"
                 disabled={
-                  saving ||
+                  isBusy ||
                   (config.endpoint === "/projects" &&
                     (skillsLoading || Boolean(skillsError)))
                 }
               >
-                {saving ? "Saving..." : "Save"}
+                {isUploading
+                  ? "Uploading..."
+                  : saving
+                    ? "Saving..."
+                    : "Save Changes"}
               </button>
 
               <button
                 type="button"
                 className="btn btn-outline-secondary"
                 onClick={() => setShowForm(false)}
-                disabled={saving}
+                disabled={isBusy}
               >
                 Cancel
               </button>

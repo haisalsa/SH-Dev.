@@ -10,6 +10,7 @@ import "./theme.css";
 import "./index.css";
 import "./theme.css";
 import "./portfolio.css";
+import "./admin.css";
 
 import App from "./App.jsx";
 import AuthProvider from "./context/AuthProvider";

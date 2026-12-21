@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace SH.Dev.Api.DTOs;
 
@@ -18,6 +17,8 @@ public class SaveProfileDto
     public string AboutMe { get; set; } = string.Empty;
 
     public string? ProfileImageUrl { get; set; }
+
+    public string? AboutImageUrl { get; set; }
 
     [Required]
     [EmailAddress]

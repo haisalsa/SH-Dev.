@@ -359,6 +359,9 @@ namespace SH.Dev.Api.Migrations
                     b.Property<int>("Id")
                         .HasColumnType("integer");
 
+                    b.Property<string>("AboutImageUrl")
+                        .HasColumnType("text");
+
                     b.Property<string>("AboutMe")
                         .IsRequired()
                         .HasColumnType("text");

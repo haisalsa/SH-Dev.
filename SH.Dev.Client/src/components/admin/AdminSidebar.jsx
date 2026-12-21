@@ -1,6 +1,13 @@
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+
+import {
+    Link,
+    NavLink,
+    useNavigate
+} from "react-router-dom";
+
 import useAuth from "../../hooks/useAuth";
-import { Link, NavLink } from "react-router-dom";
+
 import {
     LayoutDashboard,
     User,
@@ -16,85 +23,235 @@ import {
 } from "lucide-react";
 
 const menuItems = [
-    { name: "Dashboard", path: "dashboard", icon: LayoutDashboard },
-    { name: "Profile", path: "profile", icon: User },
-    { name: "Education", path: "education", icon: GraduationCap },
-    { name: "Experience", path: "experience", icon: BriefcaseBusiness },
-    { name: "Skills", path: "skills", icon: Code2 },
-    { name: "Projects", path: "projects", icon: FolderCode },
-    { name: "Resume", path: "resume", icon: FileText },
-    { name: "Messages", path: "messages", icon: Mail }
+    {
+        name: "Dashboard",
+        path: "dashboard",
+        icon: LayoutDashboard
+    },
+    {
+        name: "Profile",
+        path: "profile",
+        icon: User
+    },
+    {
+        name: "Education",
+        path: "education",
+        icon: GraduationCap
+    },
+    {
+        name: "Experience",
+        path: "experience",
+        icon: BriefcaseBusiness
+    },
+    {
+        name: "Skills",
+        path: "skills",
+        icon: Code2
+    },
+    {
+        name: "Projects",
+        path: "projects",
+        icon: FolderCode
+    },
+    {
+        name: "Resume",
+        path: "resume",
+        icon: FileText
+    },
+    {
+        name: "Messages",
+        path: "messages",
+        icon: Mail
+    }
 ];
 
 function AdminSidebar({ isOpen, onClose }) {
+
     const { logout } = useAuth();
-const navigate = useNavigate();
 
-async function handleLogout() {
-    try {
-        await logout();
+    const navigate = useNavigate();
 
-        navigate("/admin/login", {
-            replace: true
-        });
-    } catch (error) {
-        console.error(error);
-        alert("Unable to log out. Please try again.");
+    const [isLoggingOut, setIsLoggingOut] = useState(false);
+    const [logoutError, setLogoutError] = useState("");
+
+    async function handleLogout() {
+
+        if (isLoggingOut) return;
+
+        setIsLoggingOut(true);
+        setLogoutError("");
+
+        try {
+
+            await logout();
+
+            onClose?.();
+
+            navigate("/admin/login", {
+                replace: true
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            setLogoutError(
+                "Unable to log out. Please try again."
+            );
+
+        } finally {
+
+            setIsLoggingOut(false);
+
+        }
     }
-}
 
     return (
-        <aside className={`admin-sidebar ${isOpen ? "open" : ""}`}>
-            <div className="d-flex align-items-center justify-content-between">
-                <Link to="/admin/dashboard" className="admin-brand">
-                    SH<span>.Dev</span>
+        <aside
+            id="adminSidebar"
+            className={`admin-sidebar admin-sidebar-new ${
+                isOpen ? "open" : ""
+            }`}
+        >
+
+            {/* Sidebar Branding */}
+
+            <div className="admin-sidebar-brand-row">
+
+                <Link
+                    to="/admin/dashboard"
+                    className="admin-brand-new"
+                    onClick={onClose}
+                >
+
+                    <span className="admin-brand-name">
+                        SH<span>.Dev</span>
+
+                        <span className="admin-brand-sparkle">
+                            ✧
+                        </span>
+                    </span>
+
+                    <span className="admin-brand-subtitle">
+                        ADMIN WORKSPACE
+                    </span>
+
                 </Link>
 
                 <button
-                    className="btn text-light d-lg-none"
+                    type="button"
+                    className="admin-sidebar-close d-lg-none"
                     onClick={onClose}
                     aria-label="Close sidebar"
                 >
                     <X size={22} />
                 </button>
+
             </div>
 
-            <p className="admin-menu-label mt-4">
-                ADMIN PANEL
+            <div className="admin-sidebar-divider" />
+
+            {/* Main Navigation */}
+
+            <p className="admin-menu-label-new">
+                WORKSPACE
             </p>
 
-            <nav className="admin-navigation">
+            <nav
+                className="admin-navigation-new"
+                aria-label="Admin navigation"
+            >
+
                 {menuItems.map(({ name, path, icon: Icon }) => (
+
                     <NavLink
                         key={path}
                         to={`/admin/${path}`}
-                        className="admin-nav-link"
+                        className={({ isActive }) =>
+                            `admin-nav-link-new ${
+                                isActive ? "active" : ""
+                            }`
+                        }
                         onClick={onClose}
                     >
-                        <Icon size={19} />
-                        {name}
+
+                        <Icon size={20} />
+
+                        <span className="admin-nav-name">
+                            {name}
+                        </span>
+
+                        <span
+                            className="admin-nav-sparkle"
+                            aria-hidden="true"
+                        >
+                            ✦
+                        </span>
+
                     </NavLink>
+
                 ))}
+
             </nav>
 
-            <div className="admin-sidebar-bottom">
+            {/* Account Navigation */}
+
+            <div className="admin-sidebar-bottom-new">
+
+                <div className="admin-sidebar-divider" />
+
+                <p className="admin-menu-label-new">
+                    ACCOUNT
+                </p>
+
                 <Link
                     to="/"
-                    className="admin-nav-link"
+                    className="admin-nav-link-new"
+                    onClick={onClose}
                 >
-                    <ExternalLink size={19} />
-                    View Portfolio
+
+                    <ExternalLink size={20} />
+
+                    <span className="admin-nav-name">
+                        View Portfolio
+                    </span>
+
                 </Link>
 
                 <button
-    type="button"
-    className="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2"
-    onClick={handleLogout}
->
-    <LogOut size={18} />
-    Logout
-</button>
+                    type="button"
+                    className="admin-logout-button"
+                    onClick={handleLogout}
+                    disabled={isLoggingOut}
+                >
+
+                    <LogOut size={19} />
+
+                    <span>
+                        {isLoggingOut
+                            ? "Logging out..."
+                            : "Logout"}
+                    </span>
+
+                </button>
+
+                {logoutError && (
+
+                    <p
+                        className="admin-logout-error"
+                        role="alert"
+                    >
+                        {logoutError}
+                    </p>
+
+                )}
+
+                <p className="admin-sidebar-signature">
+                    Made with love ♡
+                </p>
+
             </div>
+
         </aside>
     );
 }

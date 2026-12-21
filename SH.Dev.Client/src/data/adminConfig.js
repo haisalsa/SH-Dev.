@@ -99,15 +99,66 @@ export const profileConfig = {
         { key: "headline", label: "Headline" }
     ],
     fields: [
-        { name: "fullName", label: "Full Name", required: true },
-        { name: "headline", label: "Headline", required: true },
-        { name: "shortBio", label: "Short Bio", type: "textarea" },
-        { name: "aboutMe", label: "About Me", type: "textarea" },
-        { name: "email", label: "Email", type: "email", required: true },
-        { name: "location", label: "Location" },
-        { name: "profileImageUrl", label: "Profile Image URL", type: "url" },
-        { name: "githubUrl", label: "GitHub URL", type: "url" },
-        { name: "linkedinUrl", label: "LinkedIn URL", type: "url" }
+        {
+            name: "fullName",
+            label: "Full Name",
+            required: true,
+            maxLength: 100
+        },
+        {
+            name: "headline",
+            label: "Headline",
+            required: true,
+            maxLength: 150
+        },
+        {
+            name: "shortBio",
+            label: "Short Bio",
+            type: "textarea"
+        },
+        {
+            name: "aboutMe",
+            label: "About Me",
+            type: "textarea"
+        },
+        {
+            name: "profileImageUrl",
+            label: "Profile Picture",
+            type: "upload",
+            category: "profile",
+            maxSizeMB: 5,
+            previewShape: "circle",
+            description: "Displayed in your Home hero section."
+        },
+        {
+            name: "aboutImageUrl",
+            label: "About Me Picture",
+            type: "upload",
+            category: "about",
+            maxSizeMB: 5,
+            previewShape: "square",
+            description: "Displayed in your Hello World card."
+        },
+        {
+            name: "email",
+            label: "Email",
+            type: "email",
+            required: true
+        },
+        {
+            name: "location",
+            label: "Location"
+        },
+        {
+            name: "githubUrl",
+            label: "GitHub URL",
+            type: "url"
+        },
+        {
+            name: "linkedinUrl",
+            label: "LinkedIn URL",
+            type: "url"
+        }
     ]
 };
 

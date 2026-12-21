@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace SH.Dev.Api.Models;
 
@@ -18,6 +17,8 @@ public class Profile
     public string AboutMe { get; set; } = string.Empty;
 
     public string? ProfileImageUrl { get; set; }
+
+    public string? AboutImageUrl { get; set; }
 
     public string Email { get; set; } = string.Empty;
 

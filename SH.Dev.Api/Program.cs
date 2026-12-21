@@ -85,6 +85,7 @@ builder.Services.AddScoped<ExperienceService>();
 builder.Services.AddScoped<ProjectService>();
 builder.Services.AddScoped<ResumeService>();
 builder.Services.AddScoped<ContactMessageService>();
+builder.Services.AddScoped<FileUploadService>();
 
 builder.Services.AddOpenApi();
 
@@ -145,6 +146,14 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Ensure public file storage exists
+var webRoot = app.Environment.WebRootPath
+    ?? Path.Combine(
+        app.Environment.ContentRootPath,
+        "wwwroot");
+
+Directory.CreateDirectory(webRoot);
 
 app.UseDefaultFiles();
 app.UseStaticFiles();

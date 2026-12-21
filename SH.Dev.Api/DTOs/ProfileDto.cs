@@ -1,5 +1,4 @@
-﻿
-namespace SH.Dev.Api.DTOs;
+﻿namespace SH.Dev.Api.DTOs;
 
 public class ProfileDto
 {
@@ -14,6 +13,8 @@ public class ProfileDto
     public string AboutMe { get; set; } = string.Empty;
 
     public string? ProfileImageUrl { get; set; }
+
+    public string? AboutImageUrl { get; set; }
 
     public string Email { get; set; } = string.Empty;
 

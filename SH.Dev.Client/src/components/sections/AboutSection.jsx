@@ -1,63 +1,51 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import PortfolioImage from "../PortfolioImage";
 
 function AboutSection({ profile }) {
-    return (
-        <section
-            id="about"
-            className="portfolio-section about-section-new"
-        >
-            <div className="about-content">
+  return (
+    <section id="about" className="portfolio-section about-section-new">
+      <div className="about-content">
+        <div className="about-intro">
+          <p className="section-eyebrow">02 — GET TO KNOW ME</p>
 
-                <div className="about-intro">
+          <h2 className="portfolio-section-title">
+            A little <span>about me.</span>
+          </h2>
 
-                    <p className="section-eyebrow">
-                        02 — GET TO KNOW ME
-                    </p>
+          <p className="about-description">{profile.aboutMe}</p>
 
-                    <h2 className="portfolio-section-title">
-                        A little <span>about me.</span>
-                    </h2>
+          <Link to="/about" className="hero-btn hero-btn-secondary">
+            More About Me
+            <ArrowRight size={18} />
+          </Link>
+        </div>
 
-                    <p className="about-description">
-                        {profile.aboutMe}
-                    </p>
+        <div className="about-visual">
+          <div className="about-card-back" aria-hidden="true" />
 
-                    <Link
-                        to="/about"
-                        className="hero-btn hero-btn-secondary"
-                    >
-                        More About Me
-                        <ArrowRight size={18} />
-                    </Link>
+          <div className="about-card-front">
+            <PortfolioImage
+              src={profile.aboutImageUrl}
+              alt={`About ${profile.fullName}`}
+              className="about-card-photo"
+              fallback={
+                <span className="about-card-star" aria-hidden="true">
+                  ✦
+                </span>
+              }
+            />
 
-                </div>
+            <span className="about-card-text">HELLO, WORLD!</span>
+          </div>
 
-                <div className="about-visual" aria-hidden="true">
-
-                    <div className="about-card-back" />
-
-                    <div className="about-card-front">
-
-                        <span className="about-card-star">
-                            ✦
-                        </span>
-
-                        <span className="about-card-text">
-                            HELLO, WORLD!
-                        </span>
-
-                    </div>
-
-                    <span className="about-floating-star">
-                        ✧
-                    </span>
-
-                </div>
-
-            </div>
-        </section>
-    );
+          <span className="about-floating-star" aria-hidden="true">
+            ✧
+          </span>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default AboutSection;
