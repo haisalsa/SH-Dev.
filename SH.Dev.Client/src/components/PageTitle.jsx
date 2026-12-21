@@ -10,6 +10,7 @@ const pageTitles = {
     "/projects": "Projects",
     "/resume": "Resume",
     "/contact": "Contact",
+    "/about-website": "About This Website",
 
     "/admin": "Admin Dashboard",
     "/admin/login": "Admin Login",

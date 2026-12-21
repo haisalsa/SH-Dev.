@@ -48,12 +48,17 @@ function Footer() {
 
                 <div className="footer-copyright-section">
 
+                    <Link
+    to="/about-website"
+    className="footer-about-website"
+>
+    <Code2 size={14} />
+
+    About This Website
+</Link>
+
                     <p className="footer-copyright">
                         © {currentYear} SH. All rights reserved.
-                    </p>
-
-                    <p className="footer-signature">
-                        A little magic in every line ♡
                     </p>
 
                 </div>

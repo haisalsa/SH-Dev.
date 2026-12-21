@@ -5161,3 +5161,676 @@ overflow: hidden;
     }
 }
 
+/* =========================
+   ABOUT THIS WEBSITE
+========================= */
+
+.about-website-page {
+    max-width: 1200px;
+}
+
+.website-overview {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 26px;
+
+    padding: 40px;
+    margin-bottom: 32px;
+
+    transition:
+        background-color var(--theme-transition-duration) ease,
+        color var(--theme-transition-duration) ease,
+        border-color var(--theme-transition-duration) ease;
+}
+
+.website-overview .portfolio-section-title {
+    margin-top: 12px;
+    margin-bottom: 24px;
+}
+
+.website-overview p {
+    color: var(--muted-color);
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.website-overview p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 576px) {
+
+    .website-overview {
+        padding: 24px;
+        border-radius: 20px;
+    }
+}
+
+/* =========================
+   WEBSITE TECHNOLOGY STACK
+========================= */
+
+.website-detail-section {
+    margin-top: 70px;
+    margin-bottom: 60px;
+}
+
+.website-section-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.website-section-heading .portfolio-section-title {
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.website-section-heading p {
+    color: var(--muted-color);
+    line-height: 1.7;
+}
+
+.website-tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.website-tech-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+
+    padding: 30px;
+
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.website-tech-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--primary-color);
+
+    box-shadow: 0 10px 30px
+        color-mix(
+            in srgb,
+            var(--primary-color) 15%,
+            transparent
+        );
+}
+
+.website-card-sparkle {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+
+    color: var(--accent-color);
+    font-size: 1.5rem;
+}
+
+.website-tech-icon {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background-color: color-mix(
+        in srgb,
+        var(--primary-color) 15%,
+        var(--card-color)
+    );
+
+    color: var(--primary-color);
+}
+
+.website-tech-card h3 {
+    color: var(--text-color);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.website-tech-card p {
+    color: var(--muted-color);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.website-tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.website-tech-tag {
+    padding: 7px 12px;
+
+    background-color: color-mix(
+        in srgb,
+        var(--primary-color) 10%,
+        var(--card-color)
+    );
+
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    font-size: 0.8rem;
+}
+
+
+/* =========================
+   SYSTEM ARCHITECTURE
+========================= */
+
+.website-architecture {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 40px 24px;
+
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 26px;
+}
+
+.architecture-node {
+    width: 100%;
+    max-width: 420px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    padding: 24px;
+
+    background-color: var(--bg-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 20px;
+
+    text-align: center;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.architecture-node svg {
+    color: var(--primary-color);
+}
+
+.architecture-node h3 {
+    color: var(--text-color);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.architecture-node p {
+    color: var(--muted-color);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.architecture-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    padding: 16px 0;
+
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.architecture-connector span {
+    color: var(--muted-color);
+    font-size: 0.75rem;
+}
+
+.website-architecture-description {
+    max-width: 900px;
+    margin: 28px auto 0;
+}
+
+.website-architecture-description p {
+    color: var(--muted-color);
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 767px) {
+
+    .website-tech-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .website-detail-section {
+        margin-top: 45px;
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .website-tech-card {
+        padding: 22px;
+        border-radius: 20px;
+    }
+
+    .website-architecture {
+        padding: 24px 16px;
+        border-radius: 20px;
+    }
+
+    .architecture-node {
+        padding: 20px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .website-tech-card {
+        transition: none;
+    }
+
+    .website-tech-card:hover {
+        transform: none;
+    }
+}
+
+/* =========================
+   WEBSITE FUNCTIONALITY
+========================= */
+
+.website-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 0;
+    margin: 8px 0 0;
+
+    list-style: none;
+}
+
+.website-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    color: var(--text-color);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.website-feature-list li span {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+
+/* =========================
+   DEVELOPMENT JOURNEY
+========================= */
+
+.website-journey {
+    max-width: 900px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.website-journey-item {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 20px;
+}
+
+.website-journey-item:not(:last-child)::before {
+    content: "";
+
+    position: absolute;
+    top: 48px;
+    bottom: -24px;
+    left: 23px;
+
+    width: 2px;
+
+    background-color: var(--border-color);
+}
+
+.website-journey-number {
+    position: relative;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--card-color);
+    color: var(--primary-color);
+
+    border: 1px solid var(--primary-color);
+    border-radius: 50%;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.website-journey-card {
+    padding: 24px;
+
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+}
+
+.website-journey-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 12px;
+}
+
+.website-journey-heading h3 {
+    color: var(--text-color);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.website-journey-card p {
+    color: var(--muted-color);
+    line-height: 1.8;
+    margin: 0;
+}
+
+.website-journey-status {
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.website-journey-status.completed {
+    color: var(--text-color);
+
+    background-color: color-mix(
+        in srgb,
+        #22c55e 15%,
+        var(--card-color)
+    );
+}
+
+.website-journey-status.planned {
+    color: var(--text-color);
+
+    background-color: color-mix(
+        in srgb,
+        var(--primary-color) 15%,
+        var(--card-color)
+    );
+}
+
+
+/* =========================
+   WEBSITE SOURCE CODE
+========================= */
+
+.website-source-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+
+    padding: 50px 30px;
+    margin-top: 60px;
+
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 28px;
+
+    text-align: center;
+}
+
+.website-source-icon {
+    width: 80px;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: color-mix(
+        in srgb,
+        var(--primary-color) 15%,
+        var(--card-color)
+    );
+
+    color: var(--primary-color);
+
+    border-radius: 24px;
+}
+
+.website-source-section p {
+    max-width: 650px;
+
+    color: var(--muted-color);
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+.website-source-section .hero-btn {
+    margin-top: 8px;
+}
+
+.website-source-signature {
+    margin-top: 16px;
+
+    color: var(--muted-color);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+
+/* =========================
+   WEBSITE THEME TRANSITIONS
+========================= */
+
+.website-journey-card,
+.website-journey-number,
+.website-source-section,
+.website-source-icon {
+    transition:
+        background-color var(--theme-transition-duration) ease,
+        color var(--theme-transition-duration) ease,
+        border-color var(--theme-transition-duration) ease;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 576px) {
+
+    .website-journey-item {
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .website-journey-number {
+        width: 36px;
+        height: 36px;
+        font-size: 0.75rem;
+    }
+
+    .website-journey-item:not(:last-child)::before {
+        top: 36px;
+        left: 17px;
+    }
+
+    .website-journey-card {
+        padding: 18px;
+    }
+
+    .website-journey-heading h3 {
+        font-size: 1rem;
+    }
+
+    .website-source-section {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+}
+
+/* =========================
+   FOOTER WEBSITE INFORMATION
+========================= */
+
+.footer-navigation-new {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.footer-navigation-new .footer-links-new {
+    justify-content: center;
+}
+
+.footer-about-website {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    color: var(--primary-color);
+
+    font-size: 0.8rem;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.footer-about-website:hover {
+    color: var(--text-color);
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    transform: translateY(-2px);
+}
+
+.footer-about-website:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footer-about-website {
+        transition: none;
+    }
+
+    .footer-about-website:hover {
+        transform: none;
+    }
+}
+
+/* =========================
+   ABOUT WEBSITE FOOTER LINK
+========================= */
+
+.footer-about-website {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    margin-top: 12px;
+
+    color: var(--primary-color);
+
+    font-size: 0.8rem;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.footer-about-website:hover {
+    color: var(--text-color);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    transform: translateY(-2px);
+}
+
+.footer-about-website:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footer-about-website {
+        transition: none;
+    }
+
+    .footer-about-website:hover {
+        transform: none;
+    }
+}

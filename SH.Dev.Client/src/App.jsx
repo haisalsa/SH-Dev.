@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import PublicLayout from "./layouts/PublicLayout";
 import AdminLayout from "./layouts/AdminLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
+import AboutWebsite from "./pages/public/AboutWebsite";
 
 // Public Pages
 import Home from "./pages/public/Home";
@@ -44,6 +45,7 @@ function App() {
                 <Route path="/resume" element={<Resume />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="*" element={<NotFound />} />
+                <Route path="about-website" element={<AboutWebsite />} />
             </Route>
 
             {/* Admin Login */}
