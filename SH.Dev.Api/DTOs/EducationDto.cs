@@ -1,5 +1,4 @@
-﻿
-namespace SH.Dev.Api.DTOs;
+﻿namespace SH.Dev.Api.DTOs;
 
 public class EducationDto
 {
@@ -7,13 +6,9 @@ public class EducationDto
 
     public string Institution { get; set; } = string.Empty;
 
-    public string Qualification { get; set; } = string.Empty;
+    public int StartYear { get; set; }
 
-    public string FieldOfStudy { get; set; } = string.Empty;
-
-    public DateOnly StartDate { get; set; }
-
-    public DateOnly? EndDate { get; set; }
+    public int? EndYear { get; set; }
 
     public string Description { get; set; } = string.Empty;
 

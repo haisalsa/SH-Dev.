@@ -24,8 +24,8 @@ public class ExperienceService
             Position = experience.Position,
             EmploymentType = experience.EmploymentType,
             Location = experience.Location,
-            StartDate = experience.StartDate,
-            EndDate = experience.EndDate,
+            StartYear = experience.StartYear,
+            EndYear = experience.EndYear,
             Description = experience.Description,
             DisplayOrder = experience.DisplayOrder,
             IsPublished = experience.IsPublished
@@ -33,14 +33,14 @@ public class ExperienceService
     }
 
     private static void ApplyDto(
-        Experience experience, SaveExperienceDto dto)
+    Experience experience, SaveExperienceDto dto)
     {
         experience.Company = dto.Company.Trim();
         experience.Position = dto.Position.Trim();
         experience.EmploymentType = dto.EmploymentType.Trim();
         experience.Location = dto.Location.Trim();
-        experience.StartDate = dto.StartDate!.Value;
-        experience.EndDate = dto.EndDate;
+        experience.StartYear = dto.StartYear!.Value;
+        experience.EndYear = dto.EndYear;
         experience.Description = dto.Description;
         experience.DisplayOrder = dto.DisplayOrder;
         experience.IsPublished = dto.IsPublished;
@@ -50,7 +50,7 @@ public class ExperienceService
     {
         var experiences = await _context.Experiences
             .OrderBy(e => e.DisplayOrder)
-            .ThenByDescending(e => e.StartDate)
+            .ThenByDescending(e => e.StartYear)
             .ToListAsync();
 
         return experiences.Select(MapToDto).ToList();

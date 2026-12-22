@@ -1,5 +1,4 @@
-﻿
-namespace SH.Dev.Api.DTOs;
+﻿namespace SH.Dev.Api.DTOs;
 
 public class ExperienceDto
 {
@@ -13,9 +12,9 @@ public class ExperienceDto
 
     public string Location { get; set; } = string.Empty;
 
-    public DateOnly StartDate { get; set; }
+    public int StartYear { get; set; }
 
-    public DateOnly? EndDate { get; set; }
+    public int? EndYear { get; set; }
 
     public string Description { get; set; } = string.Empty;
 

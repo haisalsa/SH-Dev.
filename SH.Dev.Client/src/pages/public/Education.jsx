@@ -10,60 +10,49 @@ import ErrorMessage from "../../components/ErrorMessage";
 import { formatYearRange } from "../../utils/formatDate";
 
 function Education() {
-    const { data, loading, error } = useApi(getEducations);
+  const { data, loading, error } = useApi(getEducations);
 
-    if (loading) {
-        return <LoadingSpinner message="Loading education..." />;
-    }
+  if (loading) {
+    return <LoadingSpinner message="Loading education..." />;
+  }
 
-    if (error) {
-        return <ErrorMessage message={error} />;
-    }
+  if (error) {
+    return <ErrorMessage message={error} />;
+  }
 
-    const educations = (data ?? [])
-        .filter(education => education.isPublished)
-        .sort((a, b) =>
-            new Date(b.startDate) - new Date(a.startDate)
-        );
+  const educations = (data ?? [])
+    .filter((education) => education.isPublished)
+    .sort((a, b) => b.startYear - a.startYear);
 
-    return (
-        <main className="public-page education-page-new">
+  return (
+    <main className="public-page education-page-new">
+      <PageHeader
+        title="Education"
+        subtitle="The journey that shaped who I am today."
+      />
 
-            <PageHeader
-                title="Education"
-                subtitle="The journey that shaped who I am today."
+      <section className="portfolio-timeline">
+        {educations.length > 0 ? (
+          educations.map((education) => (
+            <TimelineCard
+              key={education.id}
+              icon={GraduationCap}
+              title={education.institution}
+              period={formatYearRange(education.startYear, education.endYear)}
+              description={education.description}
             />
+          ))
+        ) : (
+          <div className="timeline-empty">
+            <span>✧</span>
+            <p>No education records available yet.</p>
+          </div>
+        )}
+      </section>
 
-            <section className="portfolio-timeline">
-
-                {educations.length > 0 ? (
-                    educations.map((education) => (
-                        <TimelineCard
-                            key={education.id}
-                            icon={GraduationCap}
-                            title={education.institution}
-                            period={formatYearRange(
-                                education.startDate,
-                                education.endDate
-                            )}
-                            description={education.description}
-                        />
-                    ))
-                ) : (
-                    <div className="timeline-empty">
-                        <span>✧</span>
-                        <p>No education records available yet.</p>
-                    </div>
-                )}
-
-            </section>
-
-            <p className="education-signature">
-                Always learning, always growing ♡
-            </p>
-
-        </main>
-    );
+      <p className="education-signature">Always learning, always growing ♡</p>
+    </main>
+  );
 }
 
 export default Education;

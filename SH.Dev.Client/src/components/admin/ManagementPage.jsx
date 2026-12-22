@@ -161,14 +161,18 @@ function ManagementPage({ config }) {
   function handleChange(event) {
     const { name, value, type, checked } = event.target;
 
+    const field = config.fields.find((field) => field.name === name);
+
     setForm((previous) => ({
       ...previous,
       [name]:
         type === "checkbox"
           ? checked
-          : type === "number"
-            ? Number(value)
-            : value,
+          : field?.type === "year"
+            ? value
+            : type === "number"
+              ? Number(value)
+              : value,
     }));
   }
 
@@ -190,6 +194,24 @@ function ManagementPage({ config }) {
     event.preventDefault();
 
     if (isBusy) return;
+
+    if (
+      config.endpoint === "/educations" ||
+      config.endpoint === "/experiences"
+    ) {
+      const startYear = Number(form.startYear);
+
+      const endYear =
+        form.endYear === "" || form.endYear == null
+          ? null
+          : Number(form.endYear);
+
+      if (endYear !== null && endYear < startYear) {
+        showFeedback("End year cannot be earlier than start year.", "danger");
+
+        return;
+      }
+    }
 
     setSaving(true);
     setFeedback("");
@@ -235,7 +257,7 @@ function ManagementPage({ config }) {
   }
 
   async function handleDelete(id) {
-    if (saving) return;
+    if (isBusy) return;
 
     const confirmed = window.confirm(
       `Are you sure you want to delete this ${config.singular.toLowerCase()}?`,
@@ -283,7 +305,7 @@ function ManagementPage({ config }) {
           fileType={field.fileType}
           previewShape={field.previewShape}
           description={field.description}
-          disabled={saving}
+          disabled={isBusy}
         />
       );
     }
@@ -309,7 +331,7 @@ function ManagementPage({ config }) {
             className="form-check-input"
             checked={Boolean(form[field.name])}
             onChange={handleChange}
-            disabled={saving}
+            disabled={isBusy}
           />
 
           <label className="form-check-label" htmlFor={field.name}>
@@ -321,6 +343,25 @@ function ManagementPage({ config }) {
 
     if (field.type === "textarea") {
       return <textarea {...commonProps} rows={4} />;
+    }
+
+    if (field.type === "year") {
+      return (
+        <>
+          <input
+            {...commonProps}
+            type="number"
+            min={1900}
+            max={2100}
+            step={1}
+            placeholder={field.required ? "e.g. 2022" : "Present"}
+          />
+
+          {!field.required && (
+            <small className="text-muted-custom">Leave empty if ongoing.</small>
+          )}
+        </>
+      );
     }
 
     return (
@@ -370,7 +411,7 @@ function ManagementPage({ config }) {
             <button
               className="btn btn-outline-secondary"
               onClick={() => setShowForm(false)}
-              disabled={saving}
+              disabled={isBusy}
             >
               <X size={18} />
             </button>
@@ -404,7 +445,7 @@ function ManagementPage({ config }) {
                   form={form}
                   setForm={setForm}
                   skills={skills}
-                  disabled={saving}
+                  disabled={isBusy}
                 />
               ))}
 
@@ -488,7 +529,7 @@ function ManagementPage({ config }) {
                         <button
                           className="btn btn-sm btn-outline-primary"
                           onClick={() => openForm(record)}
-                          disabled={saving}
+                          disabled={isBusy}
                           aria-label="Edit record"
                         >
                           <Pencil size={16} />
@@ -498,7 +539,7 @@ function ManagementPage({ config }) {
                           <button
                             className="btn btn-sm btn-outline-danger"
                             onClick={() => handleDelete(record.id)}
-                            disabled={saving}
+                            disabled={isBusy}
                             aria-label="Delete record"
                           >
                             <Trash2 size={16} />

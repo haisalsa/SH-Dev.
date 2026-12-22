@@ -18,6 +18,11 @@ export default function formatFormData(form, config) {
       data[name] = Number(data[name] ?? 0);
     }
 
+    if (field.type === "year") {
+      data[name] =
+        data[name] === "" || data[name] == null ? null : Number(data[name]);
+    }
+
     if (field.type === "checkbox") {
       data[name] = Boolean(data[name]);
     }

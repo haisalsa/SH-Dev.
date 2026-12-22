@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace SH.Dev.Api.DTOs;
 
@@ -21,9 +20,11 @@ public class SaveExperienceDto : IValidatableObject
     public string Location { get; set; } = string.Empty;
 
     [Required]
-    public DateOnly? StartDate { get; set; }
+    [Range(1900, 2100)]
+    public int? StartYear { get; set; }
 
-    public DateOnly? EndDate { get; set; }
+    [Range(1900, 2100)]
+    public int? EndYear { get; set; }
 
     public string Description { get; set; } = string.Empty;
 
@@ -35,12 +36,12 @@ public class SaveExperienceDto : IValidatableObject
     public IEnumerable<ValidationResult> Validate(
         ValidationContext validationContext)
     {
-        if (StartDate.HasValue && EndDate.HasValue
-            && EndDate.Value < StartDate.Value)
+        if (StartYear.HasValue && EndYear.HasValue
+            && EndYear.Value < StartYear.Value)
         {
             yield return new ValidationResult(
-                "End date cannot be earlier than start date.",
-                new[] { nameof(EndDate) });
+                "End year cannot be earlier than start year.",
+                new[] { nameof(EndYear) });
         }
     }
 }

@@ -276,13 +276,8 @@ namespace SH.Dev.Api.Migrations
                     b.Property<int>("DisplayOrder")
                         .HasColumnType("integer");
 
-                    b.Property<DateOnly?>("EndDate")
-                        .HasColumnType("date");
-
-                    b.Property<string>("FieldOfStudy")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("character varying(150)");
+                    b.Property<int?>("EndYear")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Institution")
                         .IsRequired()
@@ -292,13 +287,8 @@ namespace SH.Dev.Api.Migrations
                     b.Property<bool>("IsPublished")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("Qualification")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("character varying(150)");
-
-                    b.Property<DateOnly>("StartDate")
-                        .HasColumnType("date");
+                    b.Property<int>("StartYear")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -330,8 +320,8 @@ namespace SH.Dev.Api.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
-                    b.Property<DateOnly?>("EndDate")
-                        .HasColumnType("date");
+                    b.Property<int?>("EndYear")
+                        .HasColumnType("integer");
 
                     b.Property<bool>("IsPublished")
                         .HasColumnType("boolean");
@@ -346,8 +336,8 @@ namespace SH.Dev.Api.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<DateOnly>("StartDate")
-                        .HasColumnType("date");
+                    b.Property<int>("StartYear")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 

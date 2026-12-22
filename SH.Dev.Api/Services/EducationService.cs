@@ -21,10 +21,8 @@ public class EducationService
         {
             Id = education.Id,
             Institution = education.Institution,
-            Qualification = education.Qualification,
-            FieldOfStudy = education.FieldOfStudy,
-            StartDate = education.StartDate,
-            EndDate = education.EndDate,
+            StartYear = education.StartYear,
+            EndYear = education.EndYear,
             Description = education.Description,
             DisplayOrder = education.DisplayOrder,
             IsPublished = education.IsPublished
@@ -32,13 +30,11 @@ public class EducationService
     }
 
     private static void ApplyDto(
-        Education education, SaveEducationDto dto)
+    Education education, SaveEducationDto dto)
     {
         education.Institution = dto.Institution.Trim();
-        education.Qualification = dto.Qualification.Trim();
-        education.FieldOfStudy = dto.FieldOfStudy.Trim();
-        education.StartDate = dto.StartDate!.Value;
-        education.EndDate = dto.EndDate;
+        education.StartYear = dto.StartYear!.Value;
+        education.EndYear = dto.EndYear;
         education.Description = dto.Description;
         education.DisplayOrder = dto.DisplayOrder;
         education.IsPublished = dto.IsPublished;
@@ -48,7 +44,7 @@ public class EducationService
     {
         var educations = await _context.Educations
             .OrderBy(e => e.DisplayOrder)
-            .ThenByDescending(e => e.StartDate)
+            .ThenByDescending(e => e.StartYear)
             .ToListAsync();
 
         return educations.Select(MapToDto).ToList();

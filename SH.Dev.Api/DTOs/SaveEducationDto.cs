@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace SH.Dev.Api.DTOs;
 
@@ -10,21 +9,14 @@ public class SaveEducationDto : IValidatableObject
     public string Institution { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(150)]
-    public string Qualification { get; set; } = string.Empty;
+    [Range(1900, 2100)]
+    public int? StartYear { get; set; }
 
-    [Required]
-    [MaxLength(150)]
-    public string FieldOfStudy { get; set; } = string.Empty;
-
-    [Required]
-    public DateOnly? StartDate { get; set; }
-
-    public DateOnly? EndDate { get; set; }
+    [Range(1900, 2100)]
+    public int? EndYear { get; set; }
 
     public string Description { get; set; } = string.Empty;
 
-    [Range(0, int.MaxValue)]
     public int DisplayOrder { get; set; }
 
     public bool IsPublished { get; set; } = true;
@@ -32,12 +24,13 @@ public class SaveEducationDto : IValidatableObject
     public IEnumerable<ValidationResult> Validate(
         ValidationContext validationContext)
     {
-        if (StartDate.HasValue && EndDate.HasValue
-            && EndDate.Value < StartDate.Value)
+        if (StartYear.HasValue &&
+            EndYear.HasValue &&
+            EndYear.Value < StartYear.Value)
         {
             yield return new ValidationResult(
-                "End date cannot be earlier than start date.",
-                new[] { nameof(EndDate) });
+                "End year cannot be earlier than start year.",
+                new[] { nameof(EndYear) });
         }
     }
 }
