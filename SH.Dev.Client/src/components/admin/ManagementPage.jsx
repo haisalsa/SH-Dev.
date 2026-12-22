@@ -197,6 +197,22 @@ function ManagementPage({ config }) {
 
     if (isBusy) return;
 
+    const missingUpload = config.fields.find(
+      (field) =>
+        field.type === "upload" &&
+        field.required &&
+        !String(form[field.name] ?? "").trim(),
+    );
+
+    if (missingUpload) {
+      showFeedback(
+        `Please provide a file for ${missingUpload.label}.`,
+        "danger",
+      );
+
+      return;
+    }
+
     if (config.endpoint === "/projects") {
       if (skillsLoading || skillsError) {
         showFeedback("Project technologies are not ready.", "danger");

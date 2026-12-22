@@ -320,13 +320,35 @@ export const resumeConfig = {
   endpoint: "/resumes",
   title: "Manage Resume",
   singular: "Resume",
+
   columns: [
     { key: "fileName", label: "File Name" },
     { key: "isActive", label: "Active" },
   ],
+
   fields: [
-    { name: "fileName", label: "File Name", required: true },
-    { name: "fileUrl", label: "PDF URL or Path", required: true },
-    { name: "isActive", label: "Active Resume", type: "checkbox" },
+    {
+      name: "fileName",
+      label: "File Name",
+      required: true,
+      maxLength: 150,
+    },
+    {
+      name: "fileUrl",
+      label: "Upload Resume PDF",
+      type: "upload",
+      category: "resumes",
+      fileType: "pdf",
+      maxSizeMB: 10,
+      previewShape: "rectangle",
+      required: true,
+      description:
+        "Upload the PDF document displayed on your public Resume page.",
+    },
+    {
+      name: "isActive",
+      label: "Active Resume",
+      type: "checkbox",
+    },
   ],
 };
