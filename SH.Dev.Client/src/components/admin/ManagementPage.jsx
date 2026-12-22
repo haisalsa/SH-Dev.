@@ -1,5 +1,17 @@
 import { useState, useEffect, useCallback } from "react";
-import { Plus, Pencil, Trash2, X } from "lucide-react";
+import {
+  Plus,
+  Pencil,
+  Trash2,
+  X,
+  Search,
+  FolderOpen,
+  Check,
+  Minus,
+  Save,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
 
 import {
   getRecords,
@@ -15,6 +27,22 @@ import LoadingSpinner from "../LoadingSpinner";
 import ErrorMessage from "../ErrorMessage";
 import ProjectFields from "./ProjectFields";
 import FileUpload from "./FileUpload";
+import DeleteConfirmation from "./DeleteConfirmation";
+
+const pageDescriptions = {
+  "/profile": "Manage your personal information and portfolio introduction.",
+  "/skills": "Manage your technical skills and technologies.",
+  "/educations": "Manage your academic background and qualifications.",
+  "/experiences": "Manage your professional journey and work experience.",
+  "/projects": "Manage your projects, technologies and image galleries.",
+  "/resumes": "Manage your resume documents and active resume.",
+};
+
+const toggleDescriptions = {
+  isPublished: "Make this record visible on your public portfolio.",
+  isFeatured: "Display this project in the Featured Projects section.",
+  isActive: "Use this document as your current public resume.",
+};
 
 function ManagementPage({ config }) {
   const [skills, setSkills] = useState([]);
@@ -30,12 +58,14 @@ function ManagementPage({ config }) {
   const [saving, setSaving] = useState(false);
   const [uploadingFields, setUploadingFields] = useState({});
 
-  const isUploading = Object.values(uploadingFields).some(Boolean);
-
-  const isBusy = saving || isUploading;
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
   const [feedbackType, setFeedbackType] = useState("");
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const isUploading = Object.values(uploadingFields).some(Boolean);
+  const isBusy = saving || isUploading || isDeleting;
 
   const loadRecords = useCallback(async () => {
     setLoading(true);
@@ -305,19 +335,32 @@ function ManagementPage({ config }) {
     }
   }
 
-  async function handleDelete(id) {
+  function requestDelete(record) {
     if (isBusy) return;
 
-    const confirmed = window.confirm(
-      `Are you sure you want to delete this ${config.singular.toLowerCase()}?`,
-    );
+    setDeleteTarget({
+      id: record.id,
+      name:
+        record.title ||
+        record.name ||
+        record.institution ||
+        record.company ||
+        record.fileName ||
+        record.fullName ||
+        config.singular,
+    });
+  }
 
-    if (!confirmed) return;
+  async function handleDelete() {
+    if (!deleteTarget || isBusy) return;
 
-    setSaving(true);
+    setIsDeleting(true);
+    setFeedback("");
 
     try {
-      await deleteRecord(config.endpoint, id);
+      await deleteRecord(config.endpoint, deleteTarget.id);
+
+      setDeleteTarget(null);
 
       showFeedback(`${config.singular} deleted successfully.`, "success");
 
@@ -325,9 +368,11 @@ function ManagementPage({ config }) {
     } catch (err) {
       console.error(err);
 
-      showFeedback("Unable to delete record.", "danger");
+      setDeleteTarget(null);
+
+      showFeedback("Unable to delete record. Please try again.", "danger");
     } finally {
-      setSaving(false);
+      setIsDeleting(false);
     }
   }
 
@@ -338,6 +383,38 @@ function ManagementPage({ config }) {
         .includes(search.toLowerCase()),
     ),
   );
+
+  function renderCell(record, column) {
+    const value = record[column.key];
+
+    if (typeof value === "boolean") {
+      const statusLabels = {
+        isPublished: ["Published", "Draft"],
+        isFeatured: ["Featured", "Not Featured"],
+        isActive: ["Active", "Inactive"],
+      };
+
+      const labels = statusLabels[column.key] ?? ["Yes", "No"];
+
+      return (
+        <span
+          className={`management-status ${
+            value ? "status-positive" : "status-neutral"
+          }`}
+        >
+          {value ? <Check size={13} /> : <Minus size={13} />}
+
+          {value ? labels[0] : labels[1]}
+        </span>
+      );
+    }
+
+    if (column.key === "endYear" && value == null) {
+      return "Present";
+    }
+
+    return value ?? "—";
+  }
 
   function renderField(field) {
     if (field.type === "upload") {
@@ -366,32 +443,55 @@ function ManagementPage({ config }) {
       onChange: handleChange,
       required: field.required,
       maxLength: field.maxLength,
-      className: "form-control portfolio-input",
+      placeholder: field.placeholder,
+      className: "form-control portfolio-input management-input",
       disabled: saving,
     };
 
     if (field.type === "checkbox") {
       return (
-        <div className="form-check">
-          <input
-            id={field.name}
-            name={field.name}
-            type="checkbox"
-            className="form-check-input"
-            checked={Boolean(form[field.name])}
-            onChange={handleChange}
-            disabled={isBusy}
-          />
+        <label className="management-toggle-card" htmlFor={field.name}>
+          <div className="management-toggle-information">
+            <span className="management-toggle-title">{field.label}</span>
 
-          <label className="form-check-label" htmlFor={field.name}>
-            {field.label}
-          </label>
-        </div>
+            {toggleDescriptions[field.name] && (
+              <small className="management-toggle-description">
+                {toggleDescriptions[field.name]}
+              </small>
+            )}
+          </div>
+
+          <div className="management-switch">
+            <input
+              id={field.name}
+              name={field.name}
+              type="checkbox"
+              role="switch"
+              checked={Boolean(form[field.name])}
+              onChange={handleChange}
+              disabled={isBusy}
+            />
+
+            <span className="management-switch-slider" aria-hidden="true" />
+          </div>
+        </label>
       );
     }
 
     if (field.type === "textarea") {
-      return <textarea {...commonProps} rows={4} />;
+      return (
+        <>
+          <textarea {...commonProps} rows={5} />
+
+          {field.maxLength && (
+            <div className="management-character-count">
+              {String(form[field.name] ?? "").length}
+              {" / "}
+              {field.maxLength} characters
+            </div>
+          )}
+        </>
+      );
     }
 
     if (field.type === "year") {
@@ -407,7 +507,9 @@ function ManagementPage({ config }) {
           />
 
           {!field.required && (
-            <small className="text-muted-custom">Leave empty if ongoing.</small>
+            <small className="management-field-hint">
+              Leave empty if ongoing.
+            </small>
           )}
         </>
       );
@@ -425,58 +527,135 @@ function ManagementPage({ config }) {
 
   return (
     <>
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <div>
-          <h1 className="fw-bold">{config.title}</h1>
+      <div className="management-page-header">
+        <div className="management-heading">
+          <span className="management-eyebrow">✧ PORTFOLIO MANAGEMENT</span>
 
-          <p className="text-muted-custom mb-0">{records.length} record(s)</p>
+          <h1>{config.title}</h1>
+
+          <p>
+            {pageDescriptions[config.endpoint] ||
+              `Manage your ${config.singular.toLowerCase()} records.`}
+          </p>
+
+          <span className="management-record-count">
+            {records.length} {records.length === 1 ? "record" : "records"}
+          </span>
         </div>
 
         {(!config.single || records.length === 0) && (
           <button
-            className="btn btn-primary"
+            type="button"
+            className="management-add-button"
             onClick={() => openForm()}
             disabled={loading || isBusy || Boolean(error)}
           >
-            <Plus size={18} className="me-2" />
+            <Plus size={18} />
             Add {config.singular}
           </button>
         )}
       </div>
 
       {feedback && (
-        <div className={`alert alert-${feedbackType}`} role="alert">
-          {feedback}
+        <div
+          className={`management-feedback ${
+            feedbackType === "success" ? "feedback-success" : "feedback-error"
+          }`}
+          role={feedbackType === "success" ? "status" : "alert"}
+        >
+          <div className="management-feedback-icon">
+            {feedbackType === "success" ? (
+              <CheckCircle2 size={24} />
+            ) : (
+              <AlertCircle size={24} />
+            )}
+          </div>
+
+          <div className="management-feedback-content">
+            <strong>
+              {feedbackType === "success"
+                ? "All done! ✧"
+                : "Something went wrong"}
+            </strong>
+
+            <p>{feedback}</p>
+          </div>
+
+          <button
+            type="button"
+            className="management-feedback-close"
+            onClick={() => setFeedback("")}
+            aria-label="Dismiss message"
+          >
+            <X size={18} />
+          </button>
         </div>
       )}
 
       {showForm && (
-        <div className="admin-panel mb-4">
-          <div className="d-flex justify-content-between align-items-center mb-4">
-            <h4 className="mb-0">
-              {editingId !== null ? "Edit" : "Add"} {config.singular}
-            </h4>
+        <div className="admin-panel management-form-panel mb-4">
+          <div className="management-form-header">
+            <div className="management-form-heading">
+              <span className="management-eyebrow">
+                ✧ {editingId !== null ? "UPDATE RECORD" : "NEW RECORD"}
+              </span>
+
+              <h2>
+                {editingId !== null ? "Edit" : "Add"} {config.singular}
+              </h2>
+
+              <p>
+                {editingId !== null
+                  ? `Update your ${config.singular.toLowerCase()} information.`
+                  : `Fill in the details to add a new ${config.singular.toLowerCase()}.`}
+              </p>
+            </div>
 
             <button
-              className="btn btn-outline-secondary"
+              type="button"
+              className="management-form-close"
               onClick={() => setShowForm(false)}
               disabled={isBusy}
+              aria-label="Close form"
             >
-              <X size={18} />
+              <X size={20} />
             </button>
           </div>
 
           <form onSubmit={handleSubmit}>
-            <div className="row g-3">
+            <p className="management-required-note">
+              Fields marked with <span>*</span> are required.
+            </p>
+
+            <div className="management-form-grid">
               {config.fields.map((field) => (
                 <div
                   key={field.name}
-                  className={field.type === "textarea" ? "col-12" : "col-md-6"}
+                  className={`management-form-field ${
+                    field.type === "textarea" ||
+                    field.type === "upload" ||
+                    field.type === "checkbox"
+                      ? "field-full-width"
+                      : ""
+                  }`}
                 >
                   {field.type !== "checkbox" && field.type !== "upload" && (
-                    <label htmlFor={field.name} className="form-label">
+                    <label
+                      htmlFor={field.name}
+                      className="management-field-label"
+                    >
                       {field.label}
+
+                      {field.required && (
+                        <span className="management-required">*</span>
+                      )}
                     </label>
+                  )}
+
+                  {field.type === "upload" && field.required && (
+                    <small className="management-required-note">
+                      Required attachment <span>*</span>
+                    </small>
                   )}
 
                   {renderField(field)}
@@ -499,44 +678,78 @@ function ManagementPage({ config }) {
                 />
               ))}
 
-            <div className="d-flex gap-2 mt-4">
+            <div className="management-form-actions">
+              <button
+                type="button"
+                className="management-cancel-button"
+                onClick={() => setShowForm(false)}
+                disabled={isBusy}
+              >
+                <X size={17} />
+                Cancel
+              </button>
+
               <button
                 type="submit"
-                className="btn btn-primary"
+                className="management-save-button"
                 disabled={
                   isBusy ||
                   (config.endpoint === "/projects" &&
                     (skillsLoading || Boolean(skillsError)))
                 }
               >
+                {isUploading || saving ? (
+                  <span className="management-saving-cat" aria-hidden="true">
+                    🐱
+                  </span>
+                ) : (
+                  <Save size={18} />
+                )}
+
                 {isUploading
                   ? "Uploading..."
                   : saving
                     ? "Saving..."
                     : "Save Changes"}
               </button>
-
-              <button
-                type="button"
-                className="btn btn-outline-secondary"
-                onClick={() => setShowForm(false)}
-                disabled={isBusy}
-              >
-                Cancel
-              </button>
             </div>
           </form>
         </div>
       )}
 
-      <div className="admin-panel">
-        <input
-          type="search"
-          className="form-control portfolio-input mb-4"
-          placeholder={`Search ${config.singular.toLowerCase()}...`}
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
+      <div className="admin-panel management-list-panel">
+        <div className="management-list-toolbar">
+          <div className="management-list-heading">
+            <h2>All Records</h2>
+            <p>
+              Showing {filteredRecords.length} of {records.length} records
+            </p>
+          </div>
+
+          <div className="management-search">
+            <Search size={18} className="management-search-icon" />
+
+            <input
+              type="search"
+              className="form-control portfolio-input"
+              placeholder={`Search ${config.singular.toLowerCase()}...`}
+              aria-label={`Search ${config.singular.toLowerCase()} records`}
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+
+            {search && (
+              <button
+                type="button"
+                className="management-search-clear"
+                onClick={() => setSearch("")}
+                aria-label="Clear search"
+              >
+                <X size={16} />
+              </button>
+            )}
+          </div>
+        </div>
 
         {loading ? (
           <LoadingSpinner message="Loading records..." />
@@ -549,8 +762,8 @@ function ManagementPage({ config }) {
             </button>
           </>
         ) : (
-          <div className="table-responsive">
-            <table className="table admin-table align-middle">
+          <div className="table-responsive management-table-wrapper">
+            <table className="table admin-table management-table align-middle">
               <thead>
                 <tr>
                   {config.columns.map((column) => (
@@ -565,19 +778,13 @@ function ManagementPage({ config }) {
                 {filteredRecords.map((record) => (
                   <tr key={record.id}>
                     {config.columns.map((column) => (
-                      <td key={column.key}>
-                        {typeof record[column.key] === "boolean"
-                          ? record[column.key]
-                            ? "Yes"
-                            : "No"
-                          : (record[column.key] ?? "-")}
-                      </td>
+                      <td key={column.key}>{renderCell(record, column)}</td>
                     ))}
 
                     <td>
-                      <div className="d-flex gap-2">
+                      <div className="management-table-actions">
                         <button
-                          className="btn btn-sm btn-outline-primary"
+                          className="management-action-button action-edit"
                           onClick={() => openForm(record)}
                           disabled={isBusy}
                           aria-label="Edit record"
@@ -587,8 +794,8 @@ function ManagementPage({ config }) {
 
                         {!config.single && (
                           <button
-                            className="btn btn-sm btn-outline-danger"
-                            onClick={() => handleDelete(record.id)}
+                            className="management-action-button action-delete"
+                            onClick={() => requestDelete(record)}
                             disabled={isBusy}
                             aria-label="Delete record"
                           >
@@ -602,11 +809,33 @@ function ManagementPage({ config }) {
 
                 {filteredRecords.length === 0 && (
                   <tr>
-                    <td
-                      colSpan={config.columns.length + 1}
-                      className="text-center py-4"
-                    >
-                      No records found.
+                    <td colSpan={config.columns.length + 1}>
+                      <div className="management-empty-state">
+                        <div className="management-empty-icon">
+                          <FolderOpen size={38} />
+                          <span aria-hidden="true">✧</span>
+                        </div>
+
+                        <h3>
+                          {search ? "No matching records" : "Nothing here yet"}
+                        </h3>
+
+                        <p>
+                          {search
+                            ? "Try searching with a different keyword."
+                            : `Add your first ${config.singular.toLowerCase()} to get started.`}
+                        </p>
+
+                        {search && (
+                          <button
+                            type="button"
+                            className="management-add-button"
+                            onClick={() => setSearch("")}
+                          >
+                            Clear Search
+                          </button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 )}
@@ -615,6 +844,19 @@ function ManagementPage({ config }) {
           </div>
         )}
       </div>
+      {deleteTarget && (
+        <DeleteConfirmation
+          recordName={deleteTarget.name}
+          singular={config.singular}
+          onConfirm={handleDelete}
+          onCancel={() => {
+            if (!isDeleting) {
+              setDeleteTarget(null);
+            }
+          }}
+          isDeleting={isDeleting}
+        />
+      )}
     </>
   );
 }
