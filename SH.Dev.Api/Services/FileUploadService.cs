@@ -6,6 +6,8 @@ namespace SH.Dev.Api.Services;
 public class FileUploadService
 {
     private readonly IWebHostEnvironment _environment;
+    private readonly IConfiguration _configuration;
+    private readonly IServiceProvider _serviceProvider;
 
     private const long OneMB = 1024 * 1024;
 
@@ -18,9 +20,13 @@ public class FileUploadService
     };
 
     public FileUploadService(
-        IWebHostEnvironment environment)
+    IWebHostEnvironment environment,
+    IConfiguration configuration,
+    IServiceProvider serviceProvider)
     {
         _environment = environment;
+        _configuration = configuration;
+        _serviceProvider = serviceProvider;
     }
 
     public async Task<string> UploadAsync(
@@ -84,14 +90,52 @@ public class FileUploadService
                 "The file content does not match its format.");
         }
 
-        // 5. Find wwwroot
+        // 5. Generate unique filename
+
+        var fileName = $"{Guid.NewGuid():N}{extension}";
+
+        // 6. Check storage configuration
+
+        var useCloudStorage = _configuration
+            .GetValue<bool>("CloudStorage:Enabled");
+
+        // 7. Upload to cloud storage
+
+        if (useCloudStorage)
+        {
+            var cloudStorage = _serviceProvider
+                .GetRequiredService<CloudStorageService>();
+
+            var contentType = extension switch
+            {
+                ".jpg" or ".jpeg" => "image/jpeg",
+                ".png" => "image/png",
+                ".webp" => "image/webp",
+                ".pdf" => "application/pdf",
+                _ => "application/octet-stream"
+            };
+
+            var objectKey = $"{category}/{fileName}";
+
+            await using var stream = file.OpenReadStream();
+
+            await cloudStorage.UploadAsync(
+                stream,
+                objectKey,
+                contentType,
+                cancellationToken);
+
+            return $"/uploads/{category}/{fileName}";
+        }
+
+        // 8. Find local wwwroot
 
         var webRoot = _environment.WebRootPath
             ?? Path.Combine(
                 _environment.ContentRootPath,
                 "wwwroot");
 
-        // 6. Create upload directory
+        // 9. Create local upload directory
 
         var uploadFolder = Path.Combine(
             webRoot,
@@ -100,16 +144,11 @@ public class FileUploadService
 
         Directory.CreateDirectory(uploadFolder);
 
-        // 7. Generate unique filename
-
-        var fileName =
-            $"{Guid.NewGuid():N}{extension}";
-
         var filePath = Path.Combine(
             uploadFolder,
             fileName);
 
-        // 8. Save file
+        // 10. Save file locally
 
         try
         {
@@ -131,7 +170,7 @@ public class FileUploadService
             throw;
         }
 
-        // 9. Return relative URL
+        // 11. Return relative URL
 
         return $"/uploads/{category}/{fileName}";
     }

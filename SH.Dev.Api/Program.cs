@@ -86,6 +86,7 @@ builder.Services.AddScoped<ProjectService>();
 builder.Services.AddScoped<ResumeService>();
 builder.Services.AddScoped<ContactMessageService>();
 builder.Services.AddScoped<FileUploadService>();
+builder.Services.AddSingleton<CloudStorageService>();
 
 builder.Services.AddOpenApi();
 
@@ -174,6 +175,9 @@ app.MapControllers();
 
 // Unknown API routes should return 404.
 app.Map("/api/{**path}", () => Results.NotFound());
+
+// Unknown upload routes should return 404.
+app.Map("/uploads/{**path}", () => Results.NotFound());
 
 // Allow React Router to handle frontend routes.
 app.MapFallbackToFile("index.html");
