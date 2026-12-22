@@ -146,12 +146,14 @@ function ManagementPage({ config }) {
 
       values.images =
         record?.images?.map((image) => ({
+          clientId: crypto.randomUUID(),
           imageUrl: image.imageUrl,
           caption: image.caption,
           displayOrder: image.displayOrder,
         })) ?? [];
     }
 
+    setUploadingFields({});
     setForm(values);
     setEditingId(record?.id ?? null);
     setShowForm(true);
@@ -195,6 +197,29 @@ function ManagementPage({ config }) {
 
     if (isBusy) return;
 
+    if (config.endpoint === "/projects") {
+      if (skillsLoading || skillsError) {
+        showFeedback("Project technologies are not ready.", "danger");
+        return;
+      }
+
+      const images = form.images ?? [];
+
+      const emptyImageIndex = images.findIndex(
+        (image) => !image.imageUrl?.trim(),
+      );
+
+      if (emptyImageIndex !== -1) {
+        showFeedback(
+          `Please upload an image for Gallery Image ${
+            emptyImageIndex + 1
+          } or remove the empty entry.`,
+          "danger",
+        );
+        return;
+      }
+    }
+
     if (
       config.endpoint === "/educations" ||
       config.endpoint === "/experiences"
@@ -217,6 +242,14 @@ function ManagementPage({ config }) {
     setFeedback("");
 
     const data = formatFormData(form, config);
+
+    if (config.endpoint === "/projects") {
+      data.images = (form.images ?? []).map((image) => ({
+        imageUrl: image.imageUrl,
+        caption: image.caption?.trim() || null,
+        displayOrder: Number(image.displayOrder ?? 0),
+      }));
+    }
 
     try {
       if (editingId !== null) {
@@ -446,6 +479,7 @@ function ManagementPage({ config }) {
                   setForm={setForm}
                   skills={skills}
                   disabled={isBusy}
+                  onUploadingChange={handleUploadingChange}
                 />
               ))}
 
