@@ -3752,3 +3752,40 @@
     width: 100%;
   }
 }
+
+/* ========================================
+   CATEGORY DROPDOWN
+======================================== */
+
+.management-category-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.management-category-select {
+  cursor: pointer;
+}
+
+[data-theme="dark"] .management-category-select {
+  color-scheme: dark;
+}
+
+[data-theme="light"] .management-category-select {
+  color-scheme: light;
+}
+
+.management-category-hint {
+  color: var(--muted-color);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.management-category-match {
+  color: var(--primary-color);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  margin: 0;
+}

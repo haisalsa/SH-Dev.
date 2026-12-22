@@ -14,6 +14,23 @@ public class ProjectService
     {
         _context = context;
     }
+    private async Task<string> NormalizeCategoryAsync(string category)
+    {
+        var trimmedCategory = category.Trim();
+
+        var existingCategories = await _context.Projects
+            .OrderBy(p => p.Id)
+            .Select(p => p.Category)
+            .ToListAsync();
+
+        var existingCategory = existingCategories
+            .FirstOrDefault(c => string.Equals(
+                c.Trim(),
+                trimmedCategory,
+                StringComparison.OrdinalIgnoreCase));
+
+        return existingCategory?.Trim() ?? trimmedCategory;
+    }
 
     private IQueryable<Project> ProjectQuery()
     {
@@ -68,14 +85,14 @@ public class ProjectService
         };
     }
 
-    private static void ApplyDto(
+    private async Task ApplyDtoAsync(
     Project project, SaveProjectDto dto)
     {
         project.Title = dto.Title.Trim();
         project.Slug = dto.Slug;
         project.ShortDescription = dto.ShortDescription;
         project.Description = dto.Description;
-        project.Category = dto.Category.Trim();
+        project.Category = await NormalizeCategoryAsync(dto.Category);
         project.ThumbnailUrl = dto.ThumbnailUrl;
         project.GithubUrl = dto.GithubUrl;
         project.DemoUrl = dto.DemoUrl;
@@ -172,7 +189,7 @@ public class ProjectService
 
         var project = new Project();
 
-        ApplyDto(project, dto);
+        await ApplyDtoAsync(project, dto);
         ApplyRelationships(project, dto);
 
         _context.Projects.Add(project);
@@ -192,7 +209,7 @@ public class ProjectService
 
         await ValidateSkillsAsync(dto.SkillIds);
 
-        ApplyDto(project, dto);
+        await ApplyDtoAsync(project, dto);
         ApplyRelationships(project, dto);
 
         await _context.SaveChangesAsync();

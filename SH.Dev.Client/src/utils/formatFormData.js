@@ -23,6 +23,10 @@ export default function formatFormData(form, config) {
         data[name] === "" || data[name] == null ? null : Number(data[name]);
     }
 
+    if (field.type === "category") {
+      data[name] = String(data[name] ?? "").trim();
+    }
+
     if (field.type === "checkbox") {
       data[name] = Boolean(data[name]);
     }

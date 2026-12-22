@@ -15,6 +15,24 @@ public class SkillService
         _context = context;
     }
 
+    private async Task<string> NormalizeCategoryAsync(string category)
+    {
+        var trimmedCategory = category.Trim();
+
+        var existingCategories = await _context.Skills
+            .OrderBy(s => s.Id)
+            .Select(s => s.Category)
+            .ToListAsync();
+
+        var existingCategory = existingCategories
+            .FirstOrDefault(c => string.Equals(
+                c.Trim(),
+                trimmedCategory,
+                StringComparison.OrdinalIgnoreCase));
+
+        return existingCategory?.Trim() ?? trimmedCategory;
+    }
+
     private static SkillDto MapToDto(Skill skill)
     {
         return new SkillDto
@@ -50,7 +68,7 @@ public class SkillService
         var skill = new Skill
         {
             Name = dto.Name.Trim(),
-            Category = dto.Category.Trim(),
+            Category = await NormalizeCategoryAsync(dto.Category),
             IconUrl = dto.IconUrl,
             DisplayOrder = dto.DisplayOrder,
             IsPublished = dto.IsPublished
@@ -70,7 +88,7 @@ public class SkillService
             return false;
 
         skill.Name = dto.Name.Trim();
-        skill.Category = dto.Category.Trim();
+        skill.Category = await NormalizeCategoryAsync(dto.Category);
         skill.IconUrl = dto.IconUrl;
         skill.DisplayOrder = dto.DisplayOrder;
         skill.IsPublished = dto.IsPublished;

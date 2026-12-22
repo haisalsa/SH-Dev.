@@ -28,6 +28,7 @@ import ErrorMessage from "../ErrorMessage";
 import ProjectFields from "./ProjectFields";
 import FileUpload from "./FileUpload";
 import DeleteConfirmation from "./DeleteConfirmation";
+import CategorySelect from "./CategorySelect";
 
 const pageDescriptions = {
   "/profile": "Manage your personal information and portfolio introduction.",
@@ -417,6 +418,24 @@ function ManagementPage({ config }) {
   }
 
   function renderField(field) {
+    if (field.type === "category") {
+      return (
+        <CategorySelect
+          value={form[field.name] ?? ""}
+          categories={records.map((record) => record.category)}
+          onChange={(category) =>
+            setForm((previous) => ({
+              ...previous,
+              [field.name]: category,
+            }))
+          }
+          required={field.required}
+          maxLength={field.maxLength}
+          disabled={isBusy}
+        />
+      );
+    }
+
     if (field.type === "upload") {
       return (
         <FileUpload

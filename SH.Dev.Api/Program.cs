@@ -171,8 +171,6 @@ else
     app.UseHttpsRedirection();
 }
 
-app.UseHttpsRedirection();
-
 // Ensure public file storage exists
 var webRoot = app.Environment.WebRootPath
     ?? Path.Combine(
