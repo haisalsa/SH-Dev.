@@ -154,22 +154,41 @@ export const projectConfig = {
   endpoint: "/projects",
   title: "Manage Projects",
   singular: "Project",
+
   columns: [
     { key: "title", label: "Title" },
     { key: "category", label: "Category" },
+    { key: "year", label: "Year" },
     { key: "isFeatured", label: "Featured" },
     { key: "isPublished", label: "Published" },
   ],
+
   fields: [
-    { name: "title", label: "Project Title", required: true },
+    {
+      name: "title",
+      label: "Project Title",
+      required: true,
+      maxLength: 150,
+    },
     {
       name: "slug",
       label: "Slug",
       required: true,
+      maxLength: 150,
       pattern: "[a-z0-9]+(-[a-z0-9]+)*",
     },
-    { name: "category", label: "Category", required: true },
-    { name: "role", label: "My Role" },
+    {
+      name: "category",
+      label: "Category",
+      required: true,
+      maxLength: 100,
+    },
+    {
+      name: "year",
+      label: "Project Year",
+      type: "year",
+      required: true,
+    },
     {
       name: "shortDescription",
       label: "Short Description",
@@ -177,16 +196,50 @@ export const projectConfig = {
       required: true,
       maxLength: 300,
     },
-    { name: "description", label: "Description", type: "textarea" },
-    { name: "thumbnailUrl", label: "Thumbnail URL", type: "url" },
-    { name: "githubUrl", label: "GitHub URL", type: "url" },
-    { name: "demoUrl", label: "Live Demo URL", type: "url" },
-    { name: "videoUrl", label: "Video URL", type: "url" },
-    { name: "startDate", label: "Start Date", type: "date" },
-    { name: "endDate", label: "End Date", type: "date" },
-    { name: "displayOrder", label: "Display Order", type: "number" },
-    { name: "isFeatured", label: "Featured Project", type: "checkbox" },
-    { name: "isPublished", label: "Published", type: "checkbox" },
+    {
+      name: "description",
+      label: "Description",
+      type: "textarea",
+    },
+    {
+      name: "thumbnailUrl",
+      label: "Project Thumbnail",
+      type: "upload",
+      category: "thumbnails",
+      maxSizeMB: 5,
+      previewShape: "rectangle",
+      description: "Displayed on project cards and the project details page.",
+    },
+    {
+      name: "githubUrl",
+      label: "GitHub URL",
+      type: "url",
+    },
+    {
+      name: "demoUrl",
+      label: "Demo URL",
+      type: "url",
+    },
+    {
+      name: "videoUrl",
+      label: "Video URL",
+      type: "url",
+    },
+    {
+      name: "displayOrder",
+      label: "Display Order",
+      type: "number",
+    },
+    {
+      name: "isFeatured",
+      label: "Featured Project",
+      type: "checkbox",
+    },
+    {
+      name: "isPublished",
+      label: "Published",
+      type: "checkbox",
+    },
   ],
 };
 

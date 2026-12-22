@@ -33,13 +33,11 @@ public class ProjectService
             ShortDescription = project.ShortDescription,
             Description = project.Description,
             Category = project.Category,
-            Role = project.Role,
             ThumbnailUrl = project.ThumbnailUrl,
             GithubUrl = project.GithubUrl,
             DemoUrl = project.DemoUrl,
             VideoUrl = project.VideoUrl,
-            StartDate = project.StartDate,
-            EndDate = project.EndDate,
+            Year = project.Year,
             IsFeatured = project.IsFeatured,
             IsPublished = project.IsPublished,
             DisplayOrder = project.DisplayOrder,
@@ -71,20 +69,18 @@ public class ProjectService
     }
 
     private static void ApplyDto(
-        Project project, SaveProjectDto dto)
+    Project project, SaveProjectDto dto)
     {
         project.Title = dto.Title.Trim();
         project.Slug = dto.Slug;
         project.ShortDescription = dto.ShortDescription;
         project.Description = dto.Description;
         project.Category = dto.Category.Trim();
-        project.Role = dto.Role;
         project.ThumbnailUrl = dto.ThumbnailUrl;
         project.GithubUrl = dto.GithubUrl;
         project.DemoUrl = dto.DemoUrl;
         project.VideoUrl = dto.VideoUrl;
-        project.StartDate = dto.StartDate;
-        project.EndDate = dto.EndDate;
+        project.Year = dto.Year;
         project.IsFeatured = dto.IsFeatured;
         project.IsPublished = dto.IsPublished;
         project.DisplayOrder = dto.DisplayOrder;

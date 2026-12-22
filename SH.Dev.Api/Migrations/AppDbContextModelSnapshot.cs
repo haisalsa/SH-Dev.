@@ -424,9 +424,6 @@ namespace SH.Dev.Api.Migrations
                     b.Property<int>("DisplayOrder")
                         .HasColumnType("integer");
 
-                    b.Property<DateOnly?>("EndDate")
-                        .HasColumnType("date");
-
                     b.Property<string>("GithubUrl")
                         .HasColumnType("text");
 
@@ -435,11 +432,6 @@ namespace SH.Dev.Api.Migrations
 
                     b.Property<bool>("IsPublished")
                         .HasColumnType("boolean");
-
-                    b.Property<string>("Role")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("ShortDescription")
                         .IsRequired()
@@ -450,9 +442,6 @@ namespace SH.Dev.Api.Migrations
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)");
-
-                    b.Property<DateOnly?>("StartDate")
-                        .HasColumnType("date");
 
                     b.Property<string>("ThumbnailUrl")
                         .HasColumnType("text");
@@ -467,6 +456,9 @@ namespace SH.Dev.Api.Migrations
 
                     b.Property<string>("VideoUrl")
                         .HasColumnType("text");
+
+                    b.Property<int?>("Year")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 

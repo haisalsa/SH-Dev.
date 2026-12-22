@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace SH.Dev.Api.DTOs;
 
@@ -24,10 +23,6 @@ public class SaveProjectDto : IValidatableObject
     [MaxLength(100)]
     public string Category { get; set; } = string.Empty;
 
-    [MaxLength(100)]
-    public string Role { get; set; } = string.Empty;
-
-    [Url]
     public string? ThumbnailUrl { get; set; }
 
     [Url]
@@ -39,9 +34,9 @@ public class SaveProjectDto : IValidatableObject
     [Url]
     public string? VideoUrl { get; set; }
 
-    public DateOnly? StartDate { get; set; }
-
-    public DateOnly? EndDate { get; set; }
+    [Required]
+    [Range(1900, 2100)]
+    public int? Year { get; set; }
 
     public bool IsFeatured { get; set; }
 
@@ -59,12 +54,13 @@ public class SaveProjectDto : IValidatableObject
     public IEnumerable<ValidationResult> Validate(
         ValidationContext validationContext)
     {
-        if (StartDate.HasValue && EndDate.HasValue
-            && EndDate.Value < StartDate.Value)
+        if (!string.IsNullOrWhiteSpace(ThumbnailUrl)
+            && !ImagePathValidator.IsValid(
+                ThumbnailUrl, "thumbnails"))
         {
             yield return new ValidationResult(
-                "End date cannot be earlier than start date.",
-                new[] { nameof(EndDate) });
+                "Invalid thumbnail image path.",
+                new[] { nameof(ThumbnailUrl) });
         }
     }
 }

@@ -21,9 +21,6 @@ public class Project
     [MaxLength(100)]
     public string Category { get; set; } = string.Empty;
 
-    [MaxLength(100)]
-    public string Role { get; set; } = string.Empty;
-
     public string? ThumbnailUrl { get; set; }
 
     public string? GithubUrl { get; set; }
@@ -32,9 +29,7 @@ public class Project
 
     public string? VideoUrl { get; set; }
 
-    public DateOnly? StartDate { get; set; }
-
-    public DateOnly? EndDate { get; set; }
+    public int? Year { get; set; }
 
     public bool IsFeatured { get; set; }
 
